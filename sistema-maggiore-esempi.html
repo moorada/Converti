@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema maggiore: esempi svolti per memorizzare numeri, date e PIN</title>
+  <meta name="description" content="Come memorizzare numeri con il sistema maggiore in tre passi: esempi svolti (date, PIN, numeri lunghi), errori comuni e domande frequenti. Conversione fonetica in italiano." />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <link rel="canonical" href="https://converti.alongale.com/sistema-maggiore-esempi.html" />
+  <link rel="alternate" hreflang="it-IT" href="https://converti.alongale.com/sistema-maggiore-esempi.html" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Converti" />
+  <meta property="og:title" content="Sistema maggiore: come memorizzare numeri, date e PIN (esempi svolti)" />
+  <meta property="og:description" content="Come memorizzare numeri con il sistema maggiore in tre passi: esempi svolti (date, PIN, numeri lunghi), errori comuni e domande frequenti. Conversione fonetica in italiano." />
+  <meta property="og:url" content="https://converti.alongale.com/sistema-maggiore-esempi.html" />
+  <meta property="og:image" content="https://converti.alongale.com/favicon/favicon.svg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Sistema maggiore: come memorizzare numeri, date e PIN (esempi svolti)" />
+  <meta name="twitter:description" content="Come memorizzare numeri con il sistema maggiore in tre passi: esempi svolti (date, PIN, numeri lunghi), errori comuni e domande frequenti. Conversione fonetica in italiano." />
+  <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef2f5;
+      --surface: #ffffff;
+      --surface-soft: #f7fafb;
+      --text: #1f2b32;
+      --muted: #51616d;
+      --title: #0f1720;
+      --accent: #1f6f36;
+      --accent-dark: #165428;
+      --border: #c9d4dd;
+      --shadow: 0 10px 30px rgba(24, 34, 43, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      background:
+        radial-gradient(1100px 620px at 96% -8%, rgba(76, 175, 80, 0.14), transparent 60%),
+        radial-gradient(760px 460px at -4% 8%, rgba(31, 111, 54, 0.1), transparent 70%),
+        var(--bg);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: clamp(12px, 1.8vw, 24px);
+    }
+
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid #b8d7c0;
+      color: var(--accent);
+      text-decoration: none;
+      background: #eef8f0;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .top-link:hover {
+      background: #e4f2e7;
+    }
+
+    .hero,
+    .card {
+      width: 100%;
+      margin: 0 0 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(16px, 2vw, 32px);
+      background: linear-gradient(160deg, var(--surface) 0%, var(--surface-soft) 100%);
+      box-shadow: var(--shadow);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin-top: 0;
+      color: var(--title);
+      font-family: "Space Grotesk", "Manrope", sans-serif;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 2vw + 1rem, 2.5rem);
+      margin-bottom: 0.45em;
+    }
+
+    h2 {
+      margin-top: 1.3em;
+      font-size: clamp(1.25rem, 1vw + 0.95rem, 1.75rem);
+    }
+
+    h3 {
+      margin-top: 1.05em;
+      font-size: clamp(1.05rem, 0.7vw + 0.9rem, 1.3rem);
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: #3c4c58;
+    }
+
+    .hero p {
+      max-width: 75ch;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      border: 1px solid #c7d8ce;
+      background: #edf7f0;
+      color: #28553a;
+      padding: 5px 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .toc {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .toc li {
+      margin-bottom: 6px;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 16px 20px;
+      color: #3c4c58;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      border: 1px solid #d4dee7;
+      padding: 10px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #edf3f8;
+      color: #2e3c48;
+    }
+
+    code {
+      background: #eef3f6;
+      border: 1px solid #d8e0e6;
+      border-radius: 6px;
+      padding: 1px 6px;
+      color: #24313a;
+      font-family: "Space Grotesk", monospace;
+      font-size: 0.95em;
+    }
+
+    .callout {
+      margin-top: 14px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid #c4d9c9;
+      background: #edf7f0;
+      color: #2d3f49;
+    }
+
+    .warning {
+      border-color: #e0d2b8;
+      background: #faf4e8;
+    }
+
+    .flow {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .flow-step {
+      border: 1px dashed #c5d1da;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #f8fbfd;
+    }
+
+    .cta {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border: 1px solid #bad8c2;
+      border-radius: 14px;
+      background: #eef7f0;
+      color: #2f3f49;
+    }
+
+    .cta a {
+      color: var(--accent-dark);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .cta a:hover {
+      text-decoration: underline;
+    }
+
+    .mini {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        padding: 10px;
+      }
+
+      .hero,
+      .card {
+        border-radius: 16px;
+        padding: 14px;
+      }
+
+      th,
+      td {
+        padding: 8px;
+      }
+    }
+  
+    .peg { display:grid; grid-template-columns: repeat(auto-fill,minmax(140px,1fr)); gap:8px; margin:0 0 18px; padding:0; list-style:none; }
+    .peg li { margin:0; border:1px solid #d4dee7; border-radius:10px; padding:8px 10px; background:#fff; }
+    .peg b { color: var(--accent-dark); font-family:"Space Grotesk",sans-serif; margin-right:6px; }
+    .links { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 0; }
+    .links a { color: var(--accent-dark); font-weight:800; text-decoration:none; border:1px solid #bad8c2; border-radius:999px; padding:8px 14px; background:#eef8f0; }
+    .links a:hover { text-decoration:underline; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Sistema maggiore: come memorizzare numeri, date e PIN (esempi svolti)",
+      "url": "https://converti.alongale.com/sistema-maggiore-esempi.html",
+      "inLanguage": "it-IT",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Converti",
+        "url": "https://converti.alongale.com/"
+      }
+    },
+    {
+      "@type": "Article",
+      "headline": "Sistema maggiore: come memorizzare numeri, date e PIN (esempi svolti)",
+      "author": {
+        "@type": "Person",
+        "name": "moorada"
+      },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "inLanguage": "it-IT",
+      "mainEntityOfPage": "https://converti.alongale.com/sistema-maggiore-esempi.html"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quanto tempo serve per imparare il sistema maggiore?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La tabella delle dieci cifre si impara in una o due serate. Per convertire senza pensarci servono invece alcune settimane di pratica breve ma costante, anche solo dieci minuti al giorno."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le vocali contano nel sistema maggiore?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Le vocali non hanno nessun valore numerico: servono solo a rendere le parole pronunciabili. Il codice viene dalle consonanti."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come si converte una parola con GN, GLI o SC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GN vale 2 (ragno = 42), GLI vale 5 (figlio = 85) e SC prima di E o I vale 0 (scena = 02). Conta sempre il suono, non le lettere scritte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come si trattano le lettere doppie?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Contano come un suono solo. In «fibbia» le due B valgono un solo 9, quindi fibbia = 89. «Tetto» è 11: la T iniziale vale 1 e la doppia TT finale vale un altro 1, non due."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Il sistema maggiore funziona anche per numeri molto lunghi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì. Si divide il numero in blocchi da due o tre cifre, si trova una parola per ogni blocco e si legano le parole in una storia o le si colloca lungo un percorso familiare."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <a class="top-link" href="./index.html">&larr; Torna al gioco Converti</a>
+    <section class="hero">
+      <div class="badge-row"><span class="badge">sistema maggiore</span><span class="badge">conversione fonetica</span><span class="badge">esempi</span><span class="badge">memorizzare numeri</span></div>
+      <h1>Sistema maggiore: come memorizzare numeri, date e PIN (esempi svolti)</h1>
+      <p>
+        Il <strong>sistema maggiore</strong> (o <strong>conversione fonetica</strong>) trasforma i numeri in suoni, e i suoni in parole
+        che si ricordano molto meglio di una sequenza di cifre. In questa pagina trovi il metodo in tre passi
+        e quattro esempi svolti, dalla data storica alla cifra pigreco.
+      </p>
+      <ol class="toc">
+        <li><a href="#metodo">Il metodo in tre passi</a></li>
+        <li><a href="#esempi">Esempi svolti</a></li>
+        <li><a href="#errori">Errori comuni</a></li>
+        <li><a href="#faq">Domande frequenti</a></li>
+      </ol>
+    </section>
+
+    <article class="card">
+      <h2 id="metodo">Il metodo in tre passi</h2>
+      <p>Ti serve solo la tabella delle dieci cifre. Se non l'hai ancora a mente, tienila a portata di mano:</p>
+      <table>
+        <thead><tr><th>Cifra</th><th>Suono</th><th>Lettere</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>sibilante</td><td>S, Z, SC (dolce)</td></tr>
+          <tr><td>1</td><td>dentale</td><td>T, D</td></tr>
+          <tr><td>2</td><td>nasale</td><td>N, GN</td></tr>
+          <tr><td>3</td><td>mugolante</td><td>M</td></tr>
+          <tr><td>4</td><td>vibrante</td><td>R</td></tr>
+          <tr><td>5</td><td>liquido</td><td>L, GL</td></tr>
+          <tr><td>6</td><td>palatale</td><td>C e G dolci (CE, CI, GE, GI)</td></tr>
+          <tr><td>7</td><td>gutturale</td><td>C e G dure, CH, GH, K, Q</td></tr>
+          <tr><td>8</td><td>labiodentale</td><td>F, V</td></tr>
+          <tr><td>9</td><td>labiale</td><td>P, B</td></tr>
+        </tbody>
+      </table>
+      <ol>
+        <li><strong>Dividi il numero</strong> in blocchi di due o tre cifre.</li>
+        <li><strong>Trova una parola</strong> per ogni blocco: le sue consonanti, lette in ordine, devono dare quelle cifre. Le vocali le scegli tu.</li>
+        <li><strong>Collega le parole</strong> in una scena buffa o in un percorso: più è assurda, più resta.</li>
+      </ol>
+
+      <h2 id="esempi">Esempi svolti</h2>
+
+      <h3>1. Una data: 1492</h3>
+      <p>Dividiamo in <code>14</code> e <code>92</code>. Per 14 servono T e R: <code>toro</code> (T-R). Per 92 servono P e N: <code>pane</code> (P-N).
+      Scena: un toro che mangia pane. Quando ti chiedono l'anno, rileggi toro-pane e ottieni 1492.</p>
+
+      <h3>2. Un'altra data: 1789</h3>
+      <p>Blocchi <code>17</code> e <code>89</code>. 17 = T + G dura: <code>toga</code>. 89 = F + B: <code>fibbia</code> (la doppia B vale un solo 9).
+      Scena: una toga chiusa con una grande fibbia.</p>
+
+      <h3>3. Un PIN: 0531</h3>
+      <p><code>05</code> = S + L: <code>sale</code>. <code>31</code> = M + T: <code>moto</code>.
+      Scena: sale versato su una moto. Così il PIN non lo scrivi da nessuna parte.</p>
+
+      <h3>4. Un numero lungo: 314159</h3>
+      <p>Sono le prime cifre di pi greco. Tre blocchi: <code>31</code> (moto), <code>41</code> (R + T: <code>rete</code>), <code>59</code> (L-P = <code>lupo</code>).
+      Scena: una moto resta impigliata in una rete e un lupo la guarda. Il numero è moto-rete-lupo.</p>
+
+      <div class="callout">
+        Per scegliere velocemente le parole puoi usare la
+        <a href="./parole-per-numeri-00-99.html">lista di parole da 00 a 99</a>, oppure esercitarti con il gioco di
+        <a href="./index.html">Converti</a>.
+      </div>
+
+      <h2 id="errori">Errori comuni</h2>
+      <ul>
+        <li><strong>Contare le lettere invece dei suoni.</strong> «Ragno» ha una G e una N, ma GN è un unico suono: vale 2, quindi ragno = 42.</li>
+        <li><strong>Confondere C e G dolci e dure.</strong> «Cena» (6-2) e «cane» (7-2) iniziano con la stessa lettera ma hanno cifre diverse. Prima di E e I la C è dolce (6); prima di A, O, U (e in CH) è dura (7).</li>
+        <li><strong>Contare le doppie due volte.</strong> «Fibbia» è F-B = 89, non F-B-B.</li>
+        <li><strong>Dimenticare GLI e SC.</strong> «Figlio» = 85 (GLI vale 5). «Scena» = 02 (SC dolce vale 0).</li>
+        <li><strong>Usare parole troppo astratte.</strong> Meglio «toro» di «tardi»: un oggetto concreto si immagina meglio di un concetto.</li>
+      </ul>
+
+      <h2 id="faq">Domande frequenti</h2>
+      <h3>Quanto tempo serve per imparare il sistema maggiore?</h3><p>La tabella delle dieci cifre si impara in una o due serate. Per convertire senza pensarci servono invece alcune settimane di pratica breve ma costante, anche solo dieci minuti al giorno.</p><h3>Le vocali contano nel sistema maggiore?</h3><p>No. Le vocali non hanno nessun valore numerico: servono solo a rendere le parole pronunciabili. Il codice viene dalle consonanti.</p><h3>Come si converte una parola con GN, GLI o SC?</h3><p>GN vale 2 (ragno = 42), GLI vale 5 (figlio = 85) e SC prima di E o I vale 0 (scena = 02). Conta sempre il suono, non le lettere scritte.</p><h3>Come si trattano le lettere doppie?</h3><p>Contano come un suono solo. In «fibbia» le due B valgono un solo 9, quindi fibbia = 89. «Tetto» è 11: la T iniziale vale 1 e la doppia TT finale vale un altro 1, non due.</p><h3>Il sistema maggiore funziona anche per numeri molto lunghi?</h3><p>Sì. Si divide il numero in blocchi da due o tre cifre, si trova una parola per ogni blocco e si legano le parole in una storia o le si colloca lungo un percorso familiare.</p>
+
+      <div class="cta">
+        Allenati sul serio con il gioco gratuito:
+        <a href="./index.html">Converti - Gioco di conversione fonetica</a>.
+        <div class="links">
+          <a href="./allenamento-conversione-fonetica.html">Guida completa</a>
+          <a href="./parole-per-numeri-00-99.html">Parole da 00 a 99</a>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
