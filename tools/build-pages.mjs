@@ -9,7 +9,7 @@ import { SITE, texts } from "./page-texts.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const UPDATED = "2026-12-26";
 // Da cambiare a ogni pubblicazione, così i browser scaricano i file nuovi.
-const VERSION = "20261226-15";
+const VERSION = "20261226-17";
 const LANGUAGES = Object.keys(texts);
 
 function loadLanguage(code) {
@@ -53,7 +53,7 @@ function head(code, page, title, description, extra = "") {
 <html lang="${code}" data-root="${root}" data-privacy="${pageHref(code, code, "privacy")}">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <title>${title}</title>
   <meta name="description" content="${attribute(description)}" />
   <meta name="author" content="moorada" />

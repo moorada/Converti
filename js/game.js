@@ -58,18 +58,47 @@ function updateAnswerTiles() {
 
 /* ---------- Spazio fisso durante la partita ---------- */
 
-const BOX_HEIGHT = { min: 80, max: 230 };
-const TILE_SIZE = { max: 84, split: 24, min: 16 };
+const BOX_HEIGHT = { min: 84, tight: 44, max: 230 };
+const TILE_SIZE = { max: 84, split: 24, min: 16, last: 11 };
+
+// Dal più comodo al più stretto: si usa il primo che entra sopra la tastiera (stili in css/style.css).
+const BOARD_LAYOUTS = [[], ["is-snug"], ["is-snug", "is-pinned"], ["is-snug", "is-pinned", "is-tight"], ["is-snug", "is-pinned", "is-tight", "is-mini"]];
+
+function setBoardLayout(layout) {
+  BOARD_LAYOUTS.at(-1).forEach((name) => document.body.classList.toggle(name, layout.includes(name)));
+}
+
+/** iPhones slide the page under the keyboard: keep the board on the part that can be seen. */
+function followViewport() {
+  const view = window.visualViewport;
+  document.body.style.setProperty("--view-top", `${view ? Math.max(0, Math.round(view.offsetTop)) : 0}px`);
+}
 
 /** The question gets the room left on screen, the same for the whole game: answers never move the page. */
 function fitBoard() {
-  if (!game.running || !$("play-section").classList.contains("active")) return;
+  const view = window.visualViewport;
+  if (view && view.scale > 1.05) return; // pagina ingrandita con le dita: non toccare nulla
+  if (!game.running || !$("play-section").classList.contains("active")) {
+    setBoardLayout([]);
+    return;
+  }
+  const visible = Math.floor(view ? Math.min(view.height, window.innerHeight) : window.innerHeight);
+  const main = document.querySelector("main");
   const box = $("box");
-  box.style.height = `${BOX_HEIGHT.min}px`;
-  const bottom = document.querySelector("main").getBoundingClientRect().bottom + window.scrollY;
-  const free = Math.floor(window.innerHeight - bottom);
-  box.style.height = `${Math.min(BOX_HEIGHT.max, BOX_HEIGHT.min + Math.max(0, free))}px`;
+  let free = 0;
+  let min = BOX_HEIGHT.min;
+  for (const layout of BOARD_LAYOUTS) {
+    setBoardLayout(layout);
+    min = layout.includes("is-tight") ? BOX_HEIGHT.tight : BOX_HEIGHT.min;
+    box.style.height = `${min}px`;
+    const edges = main.getBoundingClientRect();
+    free = Math.floor(visible - (layout.includes("is-pinned") ? edges.height : edges.bottom + window.scrollY));
+    if (free >= 0) break;
+  }
+  box.style.height = `${Math.min(BOX_HEIGHT.max, min + Math.max(0, free))}px`;
+  followViewport();
   fitQuestion();
+  fitFeedback();
 }
 
 /** Largest letters that fit the box. Words are split over two lines only when they would become too small. */
@@ -85,7 +114,7 @@ function fitQuestion() {
   };
   for (let size = TILE_SIZE.max; size >= TILE_SIZE.min; size -= 2) if (fits(size, false)) return;
   for (let size = TILE_SIZE.split; size > TILE_SIZE.min; size -= 1) if (fits(size, true)) return;
-  fits(TILE_SIZE.min, true);
+  for (let size = TILE_SIZE.min; size >= TILE_SIZE.last; size -= 1) if (fits(size, true)) return;
 }
 
 /* ---------- Impostazioni e schermata iniziale ---------- */
@@ -271,7 +300,11 @@ function tick() {
 function setFeedback(kind, message) {
   $("feedback").className = `feedback ${kind}`;
   $("feedback").textContent = message;
-  // Un messaggio lungo si rimpicciolisce per restare nel suo spazio.
+  fitFeedback();
+}
+
+/** Un messaggio lungo si rimpicciolisce per restare nel suo spazio. */
+function fitFeedback() {
   const feedback = $("feedback");
   feedback.style.fontSize = "";
   for (let size = 20; size >= 12 && feedback.scrollHeight > feedback.clientHeight; size--) {
@@ -422,6 +455,8 @@ function finishGame(reason) {
   $("game-container").classList.add("is-mode-preview");
   $("play-section").classList.remove("is-playing");
   document.body.classList.remove("is-playing-page");
+  $("answer-input").blur(); // chiude la tastiera del telefono
+  fitBoard();
 
   // La sfida lasciata a metà si riprende: niente riepilogo.
   if (game.daily && reason === "stopped") {
@@ -494,6 +529,12 @@ async function shareText(text) {
 
 function initGame() {
   window.addEventListener("resize", fitBoard);
+  window.visualViewport?.addEventListener("resize", fitBoard);
+  window.visualViewport?.addEventListener("scroll", followViewport);
+  // Toccare Invia o Salta non deve chiudere e riaprire la tastiera.
+  $("game-board").addEventListener("mousedown", (event) => {
+    if (event.target.closest("button")) event.preventDefault();
+  });
   loadGameSettings();
   renderGameSettings();
   $("btn-numbers").addEventListener("click", () => selectMode("numbers"));

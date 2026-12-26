@@ -1576,6 +1576,84 @@ h3,
   }
 }
 
+/* ---------- Partita con poco spazio (tastiera del telefono aperta) ---------- */
+/* Le classi le sceglie fitBoard() in js/game.js. */
+
+.is-snug #question-label,
+.is-snug #answer-tiles {
+  display: none;
+}
+
+.is-snug .board-head {
+  min-height: 32px;
+  padding-bottom: 0;
+}
+
+.is-snug .feedback {
+  height: 40px;
+  margin-top: 4px;
+  line-height: 1.1;
+}
+
+.is-snug .board-actions {
+  margin-top: 4px;
+}
+
+.is-snug #box {
+  margin: 4px 0;
+}
+
+.is-snug #answer-form {
+  margin-top: 0;
+}
+
+.is-snug.is-playing-page main {
+  padding-block: 6px;
+}
+
+.is-snug #play-section.is-playing {
+  gap: 8px;
+}
+
+.is-snug .is-playing #game-container {
+  padding-block: 4px 8px;
+}
+
+.is-pinned {
+  overflow: hidden;
+}
+
+.is-pinned main {
+  position: fixed;
+  top: var(--view-top, 0);
+  right: 0;
+  left: 0;
+}
+
+.is-pinned .header,
+.is-tight .sounds,
+.is-mini .board-head,
+.is-mini .board-actions {
+  display: none;
+}
+
+.is-mini .feedback {
+  height: 30px;
+}
+
+.is-pinned .sounds div {
+  padding: 2px;
+  font-size: 0.75rem;
+  line-height: 1.15;
+}
+
+.is-pinned .sounds strong {
+  display: inline;
+  margin-right: 3px;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .correct,
   .incorrect {

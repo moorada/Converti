@@ -1,27 +1,27 @@
 // Permette di giocare senza connessione. Generato in sw.js da tools/build-pages.mjs.
-const VERSION = "20261226-15";
+const VERSION = "20261226-17";
 const SHELL = [
   "/",
   "/en/",
   "/es/",
   "/fr/",
-  "/css/style.css?v=20261226-15",
-  "/css/consent.css?v=20261226-15",
-  "/js/install.js?v=20261226-15",
-  "/js/consent.js?v=20261226-15",
-  "/js/phonetics.js?v=20261226-15",
-  "/js/dictionaries.js?v=20261226-15",
-  "/js/game.js?v=20261226-15",
-  "/js/daily.js?v=20261226-15",
-  "/js/lab.js?v=20261226-15",
-  "/js/learn.js?v=20261226-15",
-  "/js/app.js?v=20261226-15",
-  "/js/lang/it.js?v=20261226-15",
-  "/js/lang/en.js?v=20261226-15",
-  "/js/lang/es.js?v=20261226-15",
-  "/js/lang/fr.js?v=20261226-15",
-  "/favicon/favicon.svg?v=20261226-15",
-  "/images/icon-192.png?v=20261226-15"
+  "/css/style.css?v=20261226-17",
+  "/css/consent.css?v=20261226-17",
+  "/js/install.js?v=20261226-17",
+  "/js/consent.js?v=20261226-17",
+  "/js/phonetics.js?v=20261226-17",
+  "/js/dictionaries.js?v=20261226-17",
+  "/js/game.js?v=20261226-17",
+  "/js/daily.js?v=20261226-17",
+  "/js/lab.js?v=20261226-17",
+  "/js/learn.js?v=20261226-17",
+  "/js/app.js?v=20261226-17",
+  "/js/lang/it.js?v=20261226-17",
+  "/js/lang/en.js?v=20261226-17",
+  "/js/lang/es.js?v=20261226-17",
+  "/js/lang/fr.js?v=20261226-17",
+  "/favicon/favicon.svg?v=20261226-17",
+  "/images/icon-192.png?v=20261226-17"
 ];
 const CACHE = `converti-${VERSION}`;
 const FONTS = "converti-fonts";
