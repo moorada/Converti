@@ -1,0 +1,135 @@
+/* Guida e privacy. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #fff;
+  background-image:
+    linear-gradient(#d5e4f6 1px, transparent 1px),
+    linear-gradient(90deg, #d5e4f6 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: #1c2f7a;
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+main,
+footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 18px;
+  /* Foglio bianco sopra i quadretti: il testo lungo si legge meglio. */
+  background: #fff;
+}
+
+@media (min-width: 800px) {
+  main,
+  footer {
+    padding-inline: 40px;
+    border-inline: 1px solid #a9bfe6;
+  }
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-bottom: 60px;
+  border-top: 2px solid #e0485a;
+}
+
+.languages {
+  display: flex;
+  gap: 16px;
+}
+
+a {
+  color: #b81f36;
+  font-weight: 700;
+}
+
+.back,
+footer a {
+  display: inline-block;
+  padding: 8px 0;
+}
+
+footer a[aria-current] {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2 {
+  font-family: "Patrick Hand", cursive;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 7vw, 3rem);
+}
+
+h2 {
+  margin-top: 1.8em;
+  font-size: 1.75rem;
+}
+
+.intro {
+  font-size: 1.15rem;
+}
+
+li {
+  margin: 6px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  border: 1px solid #a9bfe6;
+  text-align: left;
+}
+
+th {
+  background: #eef4fc;
+}
+
+.pegs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 6px 12px;
+}
+
+.pegs strong {
+  margin-right: 4px;
+  color: #b81f36;
+}
+
+.button {
+  display: inline-block;
+  min-height: 48px;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 6px;
+  background: #1c2f7a;
+  color: #fff;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #e0485a;
+  outline-offset: 2px;
+}

@@ -1,0 +1,22 @@
+en/bigDictionary.json: words from the English Hunspell dictionary (SCOWL, https://wordlist.aspell.net).
+  Modified: affixes expanded, words grouped by Major System code and sorted by frequency.
+  Codes come from American English pronunciations generated with eSpeak NG.
+  Copyright notices: en/LICENSE.txt
+
+es/bigDictionary.json: words from the Spanish Hunspell dictionary 2.9 (RLA-ES, by Santiago Bosio and contributors),
+  used here under the GNU GPL version 3 or later (see LICENSE in the source repository, https://github.com/moorada/Converti).
+  Modified: affixes expanded, words grouped by phonetic code and sorted by frequency.
+
+fr/bigDictionary.json, fr/smallDictionary: words, pronunciations and frequencies from Lexique 3.83
+  by Boris New and Christophe Pallier (http://www.lexique.org),
+  licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+  Modified: converted to phonetic codes, filtered by hand, sorted by familiarity, frequencies removed.
+  These files are shared under the same licence.
+
+smallDictionary (Italian, English, Spanish): common words chosen for Converti, partly selected from the frequency lists below.
+
+Word selection and order in the Italian, English and Spanish dictionaries use FrequencyWords by Hermit Dave
+  (https://github.com/hermitdave/FrequencyWords), based on OpenSubtitles 2018 (http://www.opensubtitles.org),
+  licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+  Modified: filtered by hand, frequencies removed. The common word lists and the word order
+  are shared under the same licence.

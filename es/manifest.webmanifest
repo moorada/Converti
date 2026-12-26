@@ -1,0 +1,36 @@
+{
+  "id": "/",
+  "name": "Converti",
+  "short_name": "Converti",
+  "description": "Converti es un juego online gratuito para aprender el código fonético: convierte números en palabras, palabras en números y encuentra frases para recordar fechas y teléfonos.",
+  "lang": "es",
+  "start_url": "/es/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "/images/icon-192.png?v=20261226-14",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/icon-512.png?v=20261226-14",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/icon-maskable-512.png?v=20261226-14",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

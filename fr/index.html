@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<!-- Pagina generata da tools/build-pages.mjs: modifica i testi in tools/page-texts.mjs. -->
+<html lang="fr" data-root="../" data-privacy="../fr/confidentialite.html">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Converti | Jeu du Grand Système pour Mémoriser les Nombres</title>
+  <meta name="description" content="Converti est un jeu en ligne gratuit pour apprendre le grand système (code chiffres-sons) : transformez les nombres en mots et trouvez des phrases pour retenir dates et numéros." />
+  <meta name="author" content="moorada" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <link rel="canonical" href="https://converti.alongale.com/fr/" />
+  <link rel="alternate" hreflang="it" href="https://converti.alongale.com/" />
+  <link rel="alternate" hreflang="en" href="https://converti.alongale.com/en/" />
+  <link rel="alternate" hreflang="es" href="https://converti.alongale.com/es/" />
+  <link rel="alternate" hreflang="fr" href="https://converti.alongale.com/fr/" />
+  <link rel="alternate" hreflang="x-default" href="https://converti.alongale.com/en/" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Converti" />
+  <meta property="og:title" content="Converti | Jeu du Grand Système pour Mémoriser les Nombres" />
+  <meta property="og:description" content="Converti est un jeu en ligne gratuit pour apprendre le grand système (code chiffres-sons) : transformez les nombres en mots et trouvez des phrases pour retenir dates et numéros." />
+  <meta property="og:url" content="https://converti.alongale.com/fr/" />
+  <meta property="og:image" content="https://converti.alongale.com/images/share-fr.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Converti : 85 devient vélo" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon/favicon.ico?v=20261226-14" sizes="any" />
+  <link rel="icon" href="/favicon/favicon.svg?v=20261226-14" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=20261226-14" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css?v=20261226-14" />
+  <link rel="stylesheet" href="../css/consent.css?v=20261226-14" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Converti","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://converti.alongale.com/fr/","inLanguage":"fr","description":"Converti est un jeu en ligne gratuit pour apprendre le grand système (code chiffres-sons) : transformez les nombres en mots et trouvez des phrases pour retenir dates et numéros.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+  <div id="custom-alert" role="status" aria-live="polite"></div>
+
+  <header class="header">
+    <button id="lab-toggle" class="lab-toggle" type="button">Labo</button>
+    <h1 class="title">CONVERTI</h1>
+    <div class="header-actions">
+      <button type="button" class="icon" id="help-icon" aria-label="Comment ça marche">?</button>
+      <button type="button" class="icon" id="settings-icon" aria-label="Réglages">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="2.6" /><circle cx="8" cy="17" r="2.6" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="overlay"></div>
+
+  <div id="help-popup" class="popup" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <button type="button" class="popup-close" data-close-popup aria-label="Fermer">×</button>
+    <h2 id="help-title">Le grand système</h2>
+    <p>C’est une technique pour retenir les nombres, aussi appelée code chiffres-sons. Chaque chiffre devient un son de consonne. En ajoutant des voyelles, on obtient des mots, bien plus faciles à retenir qu’une suite de chiffres.</p>
+    <table>
+      <thead><tr><th scope="col">N°</th><th scope="col">Sons</th><th scope="col">Exemples</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>T, D</td><td>thé, dé</td></tr>
+        <tr><td>2</td><td>N, GN</td><td>nez, agneau</td></tr>
+        <tr><td>3</td><td>M</td><td>main, ami</td></tr>
+        <tr><td>4</td><td>R</td><td>roi, rue</td></tr>
+        <tr><td>5</td><td>L</td><td>lit, loup</td></tr>
+        <tr><td>6</td><td>CH, J, G doux</td><td>chat, joue, jeu</td></tr>
+        <tr><td>7</td><td>K, C dur, G dur</td><td>cou, quai, gant</td></tr>
+        <tr><td>8</td><td>F, V</td><td>feu, vie</td></tr>
+        <tr><td>9</td><td>P, B</td><td>pain, bois</td></tr>
+        <tr><td>0</td><td>S, Z, C doux</td><td>seau, zoo, cent</td></tr>
+      </tbody>
+    </table>
+    <h3>Règles</h3>
+    <ul>
+      <li>Les voyelles ne comptent pas, même nasales : <strong>pain</strong> et <strong>bon</strong> donnent 9.</li>
+      <li>Seul le son compte, pas l’orthographe. Les lettres muettes ne valent rien : <strong>temps</strong> donne 1.</li>
+      <li>Une consonne double compte une seule fois : <strong>pomme</strong> donne 93.</li>
+      <li>Le son Y ne compte pas, même écrit ILL : <strong>fille</strong> donne 8, mais <strong>ville</strong> donne 85.</li>
+    </ul>
+    <p class="popup-links">
+      <button type="button" id="lesson-again" class="small-button">Refaire la leçon</button>
+      <a href="./guide-code-chiffres-sons.html">Lire le guide complet</a>
+    </p>
+  </div>
+
+  <div id="settings-popup" class="popup" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <button type="button" class="popup-close" data-close-popup aria-label="Fermer">×</button>
+    <h2 id="settings-title">Réglages</h2>
+    <div class="setting">
+      <label class="setting-row" for="check-words"><span>Seulement de vrais mots</span>
+        <span class="switch"><input type="checkbox" id="check-words" role="switch" checked aria-describedby="check-words-help" /><span class="slider"></span></span>
+      </label>
+      <small id="check-words-help">Dans « Des nombres », n’accepter que les mots du dictionnaire.</small>
+    </div>
+    <div class="setting">
+      <label class="setting-row" for="show-table"><span>Afficher la table des sons</span>
+        <span class="switch"><input type="checkbox" id="show-table" role="switch" checked aria-describedby="show-table-help" /><span class="slider"></span></span>
+      </label>
+      <small id="show-table-help">Masquez-la pour vous entraîner de mémoire.</small>
+    </div>
+    <div id="install-block" class="setting" hidden>
+      <button type="button" id="install-button" class="button">Installer l’appli</button>
+      <p id="install-ios" hidden>Pour installer l’appli sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ».</p>
+    </div>
+    <details class="more">
+      <summary>Dictionnaires</summary>
+      <p>Le grand dictionnaire vérifie que les mots existent. Celui des mots courants sert aux questions et aux idées du Labo. Vous pouvez remplacer l’un ou l’autre par un fichier .txt, avec un mot par ligne.</p>
+      <div class="dictionary-row">
+      <span>Grand dictionnaire</span>
+      <button type="button" id="export-big" class="small-button" aria-label="Exporter: Grand dictionnaire">Exporter</button>
+      <button type="button" id="import-big" class="small-button" aria-label="Importer: Grand dictionnaire">Importer</button>
+      <input type="file" id="import-file-big" accept=".txt" hidden />
+    </div>
+      <div class="dictionary-row">
+      <span>Mots courants</span>
+      <button type="button" id="export-small" class="small-button" aria-label="Exporter: Mots courants">Exporter</button>
+      <button type="button" id="import-small" class="small-button" aria-label="Importer: Mots courants">Importer</button>
+      <input type="file" id="import-file-small" accept=".txt" hidden />
+    </div>
+    </details>
+    <!-- Google Play non ammette donazioni esterne: nell'app Android questo blocco è nascosto. -->
+    <div class="web-only">
+      <hr />
+      <p>Converti est gratuit et sans publicité. S’il vous est utile, vous pouvez le soutenir par un don.</p>
+      <div class="support-actions">
+        <a class="button" href="https://www.buymeacoffee.com/moorada" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+        <a class="button" href="https://www.paypal.com/donate/?hosted_button_id=8KWRVYPQ5Q49J" target="_blank" rel="noopener noreferrer">Faire un don avec PayPal</a>
+      </div>
+    </div>
+    <p class="popup-links">
+      <a href="https://github.com/moorada/Converti/issues/new" target="_blank" rel="noopener noreferrer">Donner votre avis</a>
+      <a class="web-only" href="https://github.com/moorada/Converti" target="_blank" rel="noopener noreferrer">Ajouter une étoile sur GitHub</a>
+    </p>
+  </div>
+
+  <main>
+    <div id="loading-message" role="status"></div>
+
+    <section id="play-section" class="app-section active">
+      <div id="lesson-card" class="home-row" hidden>
+        <h2>Première visite ?</h2>
+        <button type="button" id="lesson-start" class="small-button is-main"></button>
+        <button type="button" id="lesson-dismiss" class="row-close" aria-label="Je les connais déjà" title="Je les connais déjà">×</button>
+      </div>
+
+      <div class="menu" role="group" aria-label="Mode">
+        <button type="button" id="btn-numbers" aria-pressed="true">Des nombres</button>
+        <button type="button" id="btn-words" aria-pressed="false">Des mots</button>
+      </div>
+
+      <div id="game-container" class="is-mode-preview">
+        <div id="summary" class="card summary" hidden>
+          <h2 id="summary-title" tabindex="-1"></h2>
+          <p id="summary-points"></p>
+          <p id="summary-record" hidden>Nouveau record !</p>
+          <p id="summary-details"></p>
+          <div id="summary-missed" hidden>
+            <h3>À revoir</h3>
+            <ul id="summary-missed-list"></ul>
+          </div>
+          <button type="button" id="share-button" class="small-button">Partager le score</button>
+        </div>
+
+        <div class="start-actions">
+          <button type="button" id="start-button" class="button" disabled>Partir des nombres</button>
+          <button type="button" id="review-button" class="button is-quiet" hidden></button>
+        </div>
+        <p id="record-line"></p>
+
+        <details id="game-settings" class="game-settings">
+          <summary id="settings-summary"></summary>
+          <div class="card">
+            <div class="card-head">
+              <label for="minutes-slider">Durée de la partie</label>
+              <span id="minutes-value" class="value"></span>
+            </div>
+            <input type="range" id="minutes-slider" min="0" max="10" step="1" value="2" />
+          </div>
+          <div class="card">
+            <label class="card-head" for="difficulty-growth-toggle"><span id="progressive-label">Difficulté progressive</span>
+              <span class="switch"><input type="checkbox" id="difficulty-growth-toggle" role="switch" checked aria-describedby="difficulty-mode-description" /><span class="slider"></span></span>
+            </label>
+            <div id="difficulty-fixed-controls" hidden>
+              <div class="card-head">
+                <label for="difficulty-slider">Sons par question</label>
+                <span id="difficulty-value" class="value"></span>
+              </div>
+              <input type="range" id="difficulty-slider" min="1" max="8" step="1" value="1" />
+            </div>
+            <p id="difficulty-mode-description" class="help-text"></p>
+          </div>
+        </details>
+
+        <div id="game-board">
+          <div class="board-head">
+            <span id="progress"></span>
+            <span id="timer" role="timer"></span>
+            <span>Points: <strong id="score">0</strong></span>
+          </div>
+          <p id="question-label"></p>
+          <div id="box"></div>
+          <div id="answer-tiles" aria-hidden="true"></div>
+          <form id="answer-form">
+            <input type="text" id="answer-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" />
+            <button type="submit" id="submit-btn" class="button">Valider</button>
+          </form>
+          <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+          <div class="board-actions">
+            <button type="button" id="skip-button" class="small-button">Passer</button>
+            <button type="button" id="stop-button" class="small-button">Arrêter</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="daily-card" class="home-row">
+        <h2>Défi du jour <span id="daily-streak" hidden></span></h2>
+        <span id="daily-status"></span>
+        <button type="button" id="daily-start" class="small-button" disabled>Jouer</button>
+      </div>
+
+      <div id="play-footer" class="sounds">
+        <div><strong>1</strong> T, D</div>
+        <div><strong>2</strong> N, GN</div>
+        <div><strong>3</strong> M</div>
+        <div><strong>4</strong> R</div>
+        <div><strong>5</strong> L</div>
+        <div><strong>6</strong> CH, J, G doux</div>
+        <div><strong>7</strong> K, C dur, G dur</div>
+        <div><strong>8</strong> F, V</div>
+        <div><strong>9</strong> P, B</div>
+        <div><strong>0</strong> S, Z, C doux</div>
+      </div>
+
+      <div id="resoconto" aria-label="Vos réponses" hidden></div>
+    </section>
+
+    <section id="learn-section" class="app-section" aria-label="Première visite ?">
+      <div id="lesson-content" class="lab-sheet"></div>
+    </section>
+
+    <section id="lab-section" class="app-section" aria-label="Labo">
+      <div class="menu lab-tabs" role="group" aria-label="Labo">
+        <button type="button" id="lab-tab-convert" aria-pressed="true">Convertir</button>
+        <button type="button" id="lab-tab-table" aria-pressed="false">Table 00–99</button>
+        <button type="button" id="lab-tab-saved" aria-pressed="false">Enregistrées</button>
+      </div>
+
+      <div id="lab-panel-convert">
+        <form id="lab-form" role="search">
+          <label for="lab-unified-input">Nombre ou mots</label>
+          <div class="lab-input">
+            <input type="text" id="lab-unified-input" placeholder="Ex. 12/05/1990 ou chat noir" autocomplete="off" autocapitalize="none" spellcheck="false" />
+            <button type="button" id="lab-clear" aria-label="Effacer" hidden>×</button>
+          </div>
+        </form>
+        <div id="lab-result-container" class="lab-sheet"></div>
+      </div>
+
+      <div id="lab-panel-table" class="lab-sheet" hidden>
+        <p class="lab-note">Un mot fixe pour chaque nombre : c’est la base pour retenir des dates et des numéros de téléphone. Touchez une case pour choisir le vôtre.</p>
+        <div class="phrase-actions">
+          <button type="button" id="peg-practice" class="small-button">S’entraîner sur la table</button>
+          <button type="button" id="peg-reset" class="small-button" hidden>Rétablir les mots d’origine</button>
+        </div>
+        <form id="peg-form" hidden>
+          <label id="peg-label" for="peg-input"></label>
+          <div class="peg-edit">
+            <input type="text" id="peg-input" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="peg-error" />
+            <button type="submit" class="small-button is-main">Enregistrer</button>
+            <button type="button" id="peg-cancel" class="small-button">Annuler</button>
+          </div>
+          <p id="peg-error" role="status"></p>
+          <div id="peg-suggestions" class="builder-words" aria-label="Suggestions"></div>
+        </form>
+        <div id="peg-grid"></div>
+      </div>
+
+      <div id="lab-panel-saved" class="lab-sheet" hidden>
+        <p id="saved-empty" class="lab-empty">Les phrases que vous enregistrez depuis le convertisseur apparaissent ici, avec une note pour vous rappeler à quoi elles servent.</p>
+        <ul id="saved-list" class="phrase-list"></ul>
+        <p class="lab-note">Les phrases restent uniquement sur cet appareil. N’y notez ni mots de passe ni codes PIN.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <nav class="languages" aria-label="Langue"><a href="../index.html" hreflang="it" lang="it">Italiano</a>
+        <a href="../en/index.html" hreflang="en" lang="en">English</a>
+        <a href="../es/index.html" hreflang="es" lang="es">Español</a>
+        <a href="../fr/index.html" hreflang="fr" lang="fr" aria-current="page">Français</a></nav>
+    <nav><a href="./guide-code-chiffres-sons.html">Guide</a> <a href="./confidentialite.html">Confidentialité et cookies</a></nav>
+  </footer>
+
+  <script src="../js/install.js?v=20261226-14"></script>
+  <script src="../js/consent.js?v=20261226-14"></script>
+  <script src="../js/phonetics.js?v=20261226-14"></script>
+  <script src="../js/lang/fr.js?v=20261226-14"></script>
+  <script src="../js/dictionaries.js?v=20261226-14"></script>
+  <script src="../js/game.js?v=20261226-14"></script>
+  <script src="../js/daily.js?v=20261226-14"></script>
+  <script src="../js/lab.js?v=20261226-14"></script>
+  <script src="../js/learn.js?v=20261226-14"></script>
+  <script src="../js/app.js?v=20261226-14"></script>
+</body>
+</html>

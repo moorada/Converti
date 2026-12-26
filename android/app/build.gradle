@@ -1,0 +1,41 @@
+plugins { id "com.android.application" version "9.5.3" }
+
+// Firma per il Play Store: vedi README.md. Senza questo file si crea solo la versione di prova.
+def signing = new Properties()
+def signingFile = rootProject.file("keystore.properties")
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+
+android {
+    namespace = "com.alongale.converti"
+    compileSdk = 36
+    defaultConfig {
+        applicationId = "com.alongale.converti"
+        minSdk = 26
+        targetSdk = 36
+        // Da aumentare di 1 a ogni nuova versione caricata sul Play Store.
+        versionCode = 1
+        versionName = "1.0"
+    }
+    signingConfigs {
+        if (signingFile.exists()) {
+            release {
+                storeFile = rootProject.file(signing["storeFile"])
+                storePassword = signing["storePassword"]
+                keyAlias = signing["keyAlias"]
+                keyPassword = signing["keyPassword"]
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt")
+            if (signingFile.exists()) signingConfig = signingConfigs.release
+        }
+    }
+    // Tutte le lingue restano nell'app: l'indirizzo iniziale dipende dalla lingua del telefono.
+    bundle { language { enableSplit = false } }
+}
+
+dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.8.0" }

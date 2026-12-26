@@ -1,433 +1,219 @@
 <!DOCTYPE html>
-<html lang="it">
+<!-- Pagina generata da tools/build-pages.mjs: modifica i testi in tools/page-texts.mjs. -->
+<html lang="it" data-root="./" data-privacy="./privacy.html">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Conversione Fonetica: guida completa, allenamento e dizionari in Converti</title>
-  <meta name="description" content="Guida pratica alla conversione fonetica (sistema maggiore), con regole, metodo di allenamento e spiegazione completa di import/export dizionari nell'app Converti." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Conversione fonetica: guida completa e allenamento | Converti</title>
+  <meta name="description" content="Guida pratica alla conversione fonetica (sistema maggiore): regole, tabella 00–99, metodo di allenamento e uso di Converti." />
+  <meta name="author" content="moorada" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <link rel="canonical" href="https://converti.alongale.com/allenamento-conversione-fonetica.html" />
-  <link rel="alternate" hreflang="it-IT" href="https://converti.alongale.com/allenamento-conversione-fonetica.html" />
+  <link rel="alternate" hreflang="it" href="https://converti.alongale.com/allenamento-conversione-fonetica.html" />
+  <link rel="alternate" hreflang="en" href="https://converti.alongale.com/en/major-system-guide.html" />
+  <link rel="alternate" hreflang="es" href="https://converti.alongale.com/es/guia-codigo-fonetico.html" />
+  <link rel="alternate" hreflang="fr" href="https://converti.alongale.com/fr/guide-code-chiffres-sons.html" />
+  <link rel="alternate" hreflang="x-default" href="https://converti.alongale.com/en/major-system-guide.html" />
   <meta property="og:locale" content="it_IT" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Converti" />
-  <meta property="og:title" content="Conversione Fonetica: guida completa" />
-  <meta property="og:description" content="Regole della conversione fonetica, metodo pratico di allenamento e guida import/export dizionari su Converti." />
+  <meta property="og:title" content="Conversione fonetica: guida completa e allenamento | Converti" />
+  <meta property="og:description" content="Guida pratica alla conversione fonetica (sistema maggiore): regole, tabella 00–99, metodo di allenamento e uso di Converti." />
   <meta property="og:url" content="https://converti.alongale.com/allenamento-conversione-fonetica.html" />
-  <meta property="og:image" content="https://converti.alongale.com/favicon/favicon.svg" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Conversione Fonetica: guida e funzioni Converti" />
-  <meta name="twitter:description" content="Metodo, regole, allenamento e gestione dizionari per usare Converti al meglio." />
-  <meta name="twitter:image" content="https://converti.alongale.com/favicon/favicon.svg" />
-  <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
-  <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
-  <link rel="shortcut icon" href="/favicon/favicon.ico" />
+  <meta property="og:image" content="https://converti.alongale.com/images/share-it.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Converti: 72 diventa cane" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon/favicon.ico?v=20261226-14" sizes="any" />
+  <link rel="icon" href="/favicon/favicon.svg?v=20261226-14" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=20261226-14" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #eef2f5;
-      --surface: #ffffff;
-      --surface-soft: #f7fafb;
-      --text: #1f2b32;
-      --muted: #51616d;
-      --title: #0f1720;
-      --accent: #1f6f36;
-      --accent-dark: #165428;
-      --border: #c9d4dd;
-      --shadow: 0 10px 30px rgba(24, 34, 43, 0.08);
-      --radius: 22px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Manrope", sans-serif;
-      color: var(--text);
-      line-height: 1.7;
-      background:
-        radial-gradient(1100px 620px at 96% -8%, rgba(76, 175, 80, 0.14), transparent 60%),
-        radial-gradient(760px 460px at -4% 8%, rgba(31, 111, 54, 0.1), transparent 70%),
-        var(--bg);
-    }
-
-    .wrap {
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: clamp(12px, 1.8vw, 24px);
-    }
-
-    .top-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid #b8d7c0;
-      color: var(--accent);
-      text-decoration: none;
-      background: #eef8f0;
-      font-weight: 700;
-      box-shadow: var(--shadow);
-    }
-
-    .top-link:hover {
-      background: #e4f2e7;
-    }
-
-    .hero,
-    .card {
-      width: 100%;
-      margin: 0 0 16px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: clamp(16px, 2vw, 32px);
-      background: linear-gradient(160deg, var(--surface) 0%, var(--surface-soft) 100%);
-      box-shadow: var(--shadow);
-    }
-
-    h1,
-    h2,
-    h3 {
-      margin-top: 0;
-      color: var(--title);
-      font-family: "Space Grotesk", "Manrope", sans-serif;
-      line-height: 1.25;
-      letter-spacing: 0.01em;
-    }
-
-    h1 {
-      font-size: clamp(1.6rem, 2vw + 1rem, 2.5rem);
-      margin-bottom: 0.45em;
-    }
-
-    h2 {
-      margin-top: 1.3em;
-      font-size: clamp(1.25rem, 1vw + 0.95rem, 1.75rem);
-    }
-
-    h3 {
-      margin-top: 1.05em;
-      font-size: clamp(1.05rem, 0.7vw + 0.9rem, 1.3rem);
-    }
-
-    p {
-      margin: 0 0 14px;
-      color: #3c4c58;
-    }
-
-    .hero p {
-      max-width: 75ch;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      border-radius: 999px;
-      border: 1px solid #c7d8ce;
-      background: #edf7f0;
-      color: #28553a;
-      padding: 5px 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .toc {
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    .toc li {
-      margin-bottom: 6px;
-    }
-
-    ul,
-    ol {
-      margin: 0 0 16px 20px;
-      color: #3c4c58;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 18px;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    th,
-    td {
-      border: 1px solid #d4dee7;
-      padding: 10px 11px;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    th {
-      background: #edf3f8;
-      color: #2e3c48;
-    }
-
-    code {
-      background: #eef3f6;
-      border: 1px solid #d8e0e6;
-      border-radius: 6px;
-      padding: 1px 6px;
-      color: #24313a;
-      font-family: "Space Grotesk", monospace;
-      font-size: 0.95em;
-    }
-
-    .callout {
-      margin-top: 14px;
-      margin-bottom: 14px;
-      border-radius: 14px;
-      padding: 12px 14px;
-      border: 1px solid #c4d9c9;
-      background: #edf7f0;
-      color: #2d3f49;
-    }
-
-    .warning {
-      border-color: #e0d2b8;
-      background: #faf4e8;
-    }
-
-    .flow {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .flow-step {
-      border: 1px dashed #c5d1da;
-      border-radius: 12px;
-      padding: 10px 12px;
-      background: #f8fbfd;
-    }
-
-    .cta {
-      margin-top: 22px;
-      padding: 14px 16px;
-      border: 1px solid #bad8c2;
-      border-radius: 14px;
-      background: #eef7f0;
-      color: #2f3f49;
-    }
-
-    .cta a {
-      color: var(--accent-dark);
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .cta a:hover {
-      text-decoration: underline;
-    }
-
-    .mini {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 700px) {
-      .wrap {
-        padding: 10px;
-      }
-
-      .hero,
-      .card {
-        border-radius: 16px;
-        padding: 14px;
-      }
-
-      th,
-      td {
-        padding: 8px;
-      }
-    }
-  </style>
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebPage",
-          "name": "Guida Conversione Fonetica e Funzioni Converti",
-          "url": "https://converti.alongale.com/allenamento-conversione-fonetica.html",
-          "inLanguage": "it-IT",
-          "isPartOf": {
-            "@type": "WebSite",
-            "name": "Converti",
-            "url": "https://converti.alongale.com/"
-          }
-        },
-        {
-          "@type": "Article",
-          "headline": "Conversione fonetica: guida completa e funzioni di Converti",
-          "author": {
-            "@type": "Person",
-            "name": "moorada"
-          },
-          "datePublished": "2026-04-26",
-          "dateModified": "2026-04-27",
-          "inLanguage": "it-IT",
-          "mainEntityOfPage": "https://converti.alongale.com/allenamento-conversione-fonetica.html"
-        }
-      ]
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/page.css?v=20261226-14" />
+  <link rel="stylesheet" href="./css/consent.css?v=20261226-14" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Conversione fonetica: guida completa","author":{"@type":"Person","name":"moorada"},"datePublished":"2026-04-26","dateModified":"2026-12-26","inLanguage":"it","mainEntityOfPage":"https://converti.alongale.com/allenamento-conversione-fonetica.html"}</script>
 </head>
 <body>
-  <main class="wrap">
-    <a class="top-link" href="./index.html">&larr; Torna al gioco Converti</a>
+  <main>
+    <a class="back" href="./index.html">&larr; Torna a Converti</a>
+    <h1>Conversione fonetica: guida completa</h1>
+    <p class="intro">Regole, tabella 00–99 e un metodo semplice per allenarti a ricordare i numeri.</p>
 
-    <section class="hero">
-      <div class="badge-row">
-        <span class="badge">conversione fonetica</span>
-        <span class="badge">mnemonica</span>
-        <span class="badge">major system</span>
-        <span class="badge">memorizzare numeri</span>
-        <span class="badge">gioco</span>
-        <span class="badge">sistema maggiore</span>
-      </div>
-      <h1>Conversione fonetica: guida completa + funzioni chiave di Converti</h1>
-      <p>
-        Questa pagina ti aiuta a usare Converti in modo piu efficace: regole essenziali,
-        metodo di allenamento e gestione dizionari. Se ti serve solo una cosa,
-        parti dall'indice rapido qui sotto.
-      </p>
-      <ol class="toc">
-        <li><a href="#base">Base della conversione fonetica</a></li>
-        <li><a href="#regole">Regole operative</a></li>
-        <li><a href="#uso">Come usare PLAY e LAB</a></li>
-        <li><a href="#import-export">Import/Export dizionari (guida completa)</a></li>
-        <li><a href="#metodo">Metodo di allenamento consigliato</a></li>
-      </ol>
-    </section>
+    <h2>Che cos’è</h2>
+    <p>La <strong>conversione fonetica</strong>, o sistema maggiore, trasforma ogni cifra in un suono di consonante. Le vocali servono solo a formare parole facili da immaginare.</p>
+    <table>
+      <thead><tr><th scope="col">N.</th><th scope="col">Lettere</th><th scope="col">Esempi</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>T, D</td><td>tè, dio</td></tr>
+        <tr><td>2</td><td>N, GN</td><td>neo, anno</td></tr>
+        <tr><td>3</td><td>M</td><td>amo, mio</td></tr>
+        <tr><td>4</td><td>R</td><td>ara, oro</td></tr>
+        <tr><td>5</td><td>L, GL</td><td>ali, aglio</td></tr>
+        <tr><td>6</td><td>C, G (dolci)</td><td>ciao, oggi</td></tr>
+        <tr><td>7</td><td>C, G (dure), K</td><td>eco, chi</td></tr>
+        <tr><td>8</td><td>F, V</td><td>ufo, uva</td></tr>
+        <tr><td>9</td><td>P, B</td><td>boa, ape</td></tr>
+        <tr><td>0</td><td>S, SC, Z</td><td>sei, ascia</td></tr>
+      </tbody>
+    </table>
 
-    <article class="card">
-      <h2 id="base">1) Cos'e la conversione fonetica</h2>
-      <p>
-        La <strong>conversione fonetica</strong> (sistema maggiore) trasforma numeri in suoni consonantici.
-        Le vocali servono solo a creare parole pronunciabili e facili da visualizzare mentalmente.
-      </p>
+    <h2>Le regole</h2>
+    <ul>
+      <li>Le vocali non contano.</li>
+      <li>Le doppie contano come una sola consonante.</li>
+      <li>Conta il suono, non la scrittura: <strong>gl</strong> vale 5 in “aglio”, ma 75 in “glicine”.</li>
+    </ul>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Cifra</th>
-            <th>Suono principale</th>
-            <th>Lettere tipiche</th>
-            <th>Esempio veloce</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>0</td><td>Sibilante</td><td>S, SC, Z</td><td><code>zio</code></td></tr>
-          <tr><td>1</td><td>Dentale</td><td>T, D</td><td><code>tetto</code></td></tr>
-          <tr><td>2</td><td>Nasale</td><td>N, GN</td><td><code>naso</code></td></tr>
-          <tr><td>3</td><td>Mugolante</td><td>M</td><td><code>mimo</code></td></tr>
-          <tr><td>4</td><td>Vibrante</td><td>R</td><td><code>ruota</code></td></tr>
-          <tr><td>5</td><td>Liquido</td><td>L, GL</td><td><code>luna</code></td></tr>
-          <tr><td>6</td><td>Palatale</td><td>C/G dolci</td><td><code>cena</code></td></tr>
-          <tr><td>7</td><td>Gutturale</td><td>C/G dure, K</td><td><code>coda</code></td></tr>
-          <tr><td>8</td><td>Labiodentale</td><td>F, V</td><td><code>fava</code></td></tr>
-          <tr><td>9</td><td>Labiale</td><td>P, B</td><td><code>pipa</code></td></tr>
-        </tbody>
-      </table>
+    <h2>Un esempio</h2>
+    <p>Per ricordare il <strong>1492</strong> basta <strong>492</strong>, perché il millennio è ovvio: R = 4, P = 9, N = 2, cioè <strong>rapina</strong>. Immagina Colombo che sbarca in America e subisce una rapina.</p>
 
-      <h2 id="regole">2) Regole operative rapide</h2>
-      <ul>
-        <li>Le vocali non contano nel codice numerico.</li>
-        <li>Conta il suono reale, non la lettera isolata.</li>
-        <li>Le doppie valgono come un solo suono utile.</li>
-        <li>Una parola puo codificare una o piu cifre.</li>
-      </ul>
+    <h2>La tabella 00–99</h2>
+    <p>Con cento parole fisse puoi codificare qualunque numero, due cifre alla volta. Queste sono quelle iniziali: nel Lab puoi cambiarle.</p>
+    <div class="pegs">
+      <div><strong>00</strong> sasso</div>
+      <div><strong>01</strong> sedia</div>
+      <div><strong>02</strong> zaino</div>
+      <div><strong>03</strong> sim</div>
+      <div><strong>04</strong> zorro</div>
+      <div><strong>05</strong> sella</div>
+      <div><strong>06</strong> saggio</div>
+      <div><strong>07</strong> secchio</div>
+      <div><strong>08</strong> sofia</div>
+      <div><strong>09</strong> seppia</div>
+      <div><strong>10</strong> tasso</div>
+      <div><strong>11</strong> dadi</div>
+      <div><strong>12</strong> tonno</div>
+      <div><strong>13</strong> dama</div>
+      <div><strong>14</strong> toro</div>
+      <div><strong>15</strong> tela</div>
+      <div><strong>16</strong> doccia</div>
+      <div><strong>17</strong> tacchi</div>
+      <div><strong>18</strong> duff</div>
+      <div><strong>19</strong> topo</div>
+      <div><strong>20</strong> naso</div>
+      <div><strong>21</strong> nido</div>
+      <div><strong>22</strong> nonno</div>
+      <div><strong>23</strong> nemo</div>
+      <div><strong>24</strong> nero</div>
+      <div><strong>25</strong> anello</div>
+      <div><strong>26</strong> noci</div>
+      <div><strong>27</strong> nico</div>
+      <div><strong>28</strong> neve</div>
+      <div><strong>29</strong> nube</div>
+      <div><strong>30</strong> mazza</div>
+      <div><strong>31</strong> moto</div>
+      <div><strong>32</strong> mina</div>
+      <div><strong>33</strong> mamma</div>
+      <div><strong>34</strong> muro</div>
+      <div><strong>35</strong> mela</div>
+      <div><strong>36</strong> mocio</div>
+      <div><strong>37</strong> mago</div>
+      <div><strong>38</strong> muffa</div>
+      <div><strong>39</strong> mappa</div>
+      <div><strong>40</strong> razzo</div>
+      <div><strong>41</strong> rete</div>
+      <div><strong>42</strong> rana</div>
+      <div><strong>43</strong> ramo</div>
+      <div><strong>44</strong> orrore</div>
+      <div><strong>45</strong> rullo</div>
+      <div><strong>46</strong> riccio</div>
+      <div><strong>47</strong> riga</div>
+      <div><strong>48</strong> raf</div>
+      <div><strong>49</strong> rabbia</div>
+      <div><strong>50</strong> lisa</div>
+      <div><strong>51</strong> latte</div>
+      <div><strong>52</strong> lana</div>
+      <div><strong>53</strong> lama</div>
+      <div><strong>54</strong> lira</div>
+      <div><strong>55</strong> lollo</div>
+      <div><strong>56</strong> luce</div>
+      <div><strong>57</strong> luca</div>
+      <div><strong>58</strong> lava</div>
+      <div><strong>59</strong> lupo</div>
+      <div><strong>60</strong> cesso</div>
+      <div><strong>61</strong> cidi (cd)</div>
+      <div><strong>62</strong> cina</div>
+      <div><strong>63</strong> gemma</div>
+      <div><strong>64</strong> gerry</div>
+      <div><strong>65</strong> giolli (jolly)</div>
+      <div><strong>66</strong> ciccio</div>
+      <div><strong>67</strong> giak (jack)</div>
+      <div><strong>68</strong> ciuffo</div>
+      <div><strong>69</strong> giubba</div>
+      <div><strong>70</strong> gas</div>
+      <div><strong>71</strong> gatto</div>
+      <div><strong>72</strong> cane</div>
+      <div><strong>73</strong> gomma</div>
+      <div><strong>74</strong> carro</div>
+      <div><strong>75</strong> gallo</div>
+      <div><strong>76</strong> cuccia</div>
+      <div><strong>77</strong> cacca</div>
+      <div><strong>78</strong> caffè</div>
+      <div><strong>79</strong> cubo</div>
+      <div><strong>80</strong> vaso</div>
+      <div><strong>81</strong> fede</div>
+      <div><strong>82</strong> fon (phon)</div>
+      <div><strong>83</strong> fiamme</div>
+      <div><strong>84</strong> faro</div>
+      <div><strong>85</strong> vela</div>
+      <div><strong>86</strong> faccia</div>
+      <div><strong>87</strong> vacca</div>
+      <div><strong>88</strong> fave</div>
+      <div><strong>89</strong> fibbia</div>
+      <div><strong>90</strong> pizza</div>
+      <div><strong>91</strong> piede</div>
+      <div><strong>92</strong> pane</div>
+      <div><strong>93</strong> piuma</div>
+      <div><strong>94</strong> pera</div>
+      <div><strong>95</strong> palla</div>
+      <div><strong>96</strong> buccia</div>
+      <div><strong>97</strong> pacco</div>
+      <div><strong>98</strong> puffo</div>
+      <div><strong>99</strong> papà</div>
+    </div>
 
-      <div class="callout">
-        Suggerimento pratico: invece di imparare solo la tabella,
-        esercitati su micro-obiettivi (es. 10 numeri da 2 cifre al giorno).
-        La velocita aumenta molto quando ripeti su blocchi piccoli.
-      </div>
+    <h2>Come allenarsi</h2>
+    <ol>
+      <li>Impara le dieci cifre con la lezione iniziale, poi prova “Da parole” senza tempo.</li>
+      <li>Passa a “Da numeri” con due suoni fissi.</li>
+      <li>Impara dieci parole della tabella al giorno e ripassa quelle dei giorni prima.</li>
+      <li>Usa il sistema su numeri veri: compleanni, date, telefoni.</li>
+    </ol>
 
-      <h2 id="uso">3) Come usare Converti: PLAY e LAB</h2>
-      <h3>PLAY (allenamento a tempo, 2 minuti)</h3>
-      <ul>
-        <li><strong>Da numeri</strong>: converti numeri in parole.</li>
-        <li><strong>Da parole</strong>: converti parole in numeri.</li>
-        <li>Ogni 3 risposte corrette aumenta la difficolta.</li>
-        <li>A fine partita trovi il resoconto con storico risposte.</li>
-      </ul>
+    <h2>Gioca</h2>
+    <ul>
+      <li><strong>Da numeri</strong>: vedi un numero e trovi una o più parole con quei suoni.</li>
+      <li><strong>Da parole</strong>: vedi delle parole e scrivi il numero.</li>
+      <li>Puoi giocare a tempo o senza tempo, con difficoltà crescente o fissa.</li>
+      <li>Se ti blocchi, “Salta” mostra una soluzione. Gli errori restano in “Ripassa gli errori”.</li>
+      <li>La <strong>sfida del giorno</strong> ha cinque domande uguali per tutti.</li>
+    </ul>
 
-      <h3>LAB (esplorazione libera)</h3>
-      <ul>
-        <li>Input unico: se scrivi cifre lavora in modalita numeri -> parole.</li>
-        <li>Se scrivi testo, converte parole -> numero.</li>
-        <li>Per numeri lunghi puo usare la visualizzazione a grafo.</li>
-        <li>Nella vista a grafo puoi scegliere in ogni momento dizionario comune o grande.</li>
-      </ul>
+    <h2>Lab</h2>
+    <ul>
+      <li><strong>Converti</strong>: scrivi una data o un telefono e ricevi frasi pronte, oppure componi la tua parola per parola. Se scrivi una parola, vedi quale lettera produce ogni cifra.</li>
+      <li><strong>Tabella 00–99</strong>: scegli la tua parola fissa per ogni numero e allenati.</li>
+      <li><strong>Salvati</strong>: conserva le frasi con una nota.</li>
+    </ul>
 
-      <h2 id="import-export">4) Import/Export dizionari: cosa fanno davvero</h2>
-      <p>
-        Converti usa due dizionari distinti, entrambi salvati localmente nel browser (IndexedDB):
-      </p>
-      <ul>
-        <li><strong>Dizionario grande</strong>: controllo parole in "DA NUMERI" quando attivi "Solo parole esistenti"; in LAB e selezionabile nella vista a grafo.</li>
-        <li><strong>Dizionario comune</strong>: parole usate in "DA PAROLE"; in LAB e il dizionario iniziale per numeri -> parole e resta selezionabile nella vista a grafo.</li>
-      </ul>
+    <h2 id="import-export">Usare un tuo dizionario</h2>
+    <p>Dalle impostazioni puoi esportare i dizionari e importarne uno tuo: un file .txt con una parola per riga. L’importazione sostituisce il dizionario scelto, quindi prima esporta una copia. Tutto resta nel tuo browser.</p>
 
-      <h3>Export dizionario (pulsante "Esporta dizionario")</h3>
-      <div class="flow">
-        <div class="flow-step">1. Converti raccoglie tutte le parole del dizionario selezionato.</div>
-        <div class="flow-step">2. Rimuove eventuali duplicati.</div>
-        <div class="flow-step">3. Scarica un file <code>.txt</code> con una parola per riga.</div>
-      </div>
-      <p class="mini">
-        Nota: l'export salva la lista parole, non la mappa numerica. La mappa viene ricostruita automaticamente in import.
-      </p>
-
-      <h3>Import dizionario (pulsante "Importa dizionario")</h3>
-      <div class="flow">
-        <div class="flow-step">1. Selezioni un file <code>.txt</code> (una parola per riga).</div>
-        <div class="flow-step">2. Converti ricalcola il codice numerico di ogni parola.</div>
-        <div class="flow-step">3. Sostituisce il dizionario corrente (grande o comune) con il nuovo contenuto.</div>
-        <div class="flow-step">4. Salva tutto in IndexedDB e usa subito il nuovo dizionario.</div>
-      </div>
-
-      <div class="callout warning">
-        Attenzione: l'import <strong>sovrascrive</strong> il dizionario scelto.
-        Prima di importare, conviene fare sempre un export di backup.
-      </div>
-
-      <h3>Formato consigliato del file .txt per import</h3>
-      <ul>
-        <li>Una parola per riga.</li>
-        <li>Niente numeri o simboli strani nella stessa riga.</li>
-        <li>Puoi usare minuscole o maiuscole: Converti normalizza in automatico.</li>
-        <li>Le righe vuote vengono ignorate.</li>
-      </ul>
-
-      <p>Esempio valido:</p>
-      <p><code>faro</code><br><code>luna</code><br><code>piuma</code><br><code>cane</code></p>
-
-      <div class="cta">
-        Inizia subito dalla web app:
-        <a href="./index.html">Converti - Gioco di conversione fonetica</a>.
-      </div>
-    </article>
+    <p><a class="button" href="./index.html">Inizia a giocare</a></p>
   </main>
+  <footer>
+    <nav class="languages" aria-label="Lingua"><a href="./allenamento-conversione-fonetica.html" hreflang="it" lang="it" aria-current="page">Italiano</a>
+        <a href="./en/major-system-guide.html" hreflang="en" lang="en">English</a>
+        <a href="./es/guia-codigo-fonetico.html" hreflang="es" lang="es">Español</a>
+        <a href="./fr/guide-code-chiffres-sons.html" hreflang="fr" lang="fr">Français</a></nav>
+    <a href="./privacy.html">Privacy e cookie</a>
+  </footer>
+  <script src="./js/install.js?v=20261226-14"></script>
+  <script src="./js/consent.js?v=20261226-14"></script>
 </body>
 </html>

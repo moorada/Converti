@@ -1,8 +1,8 @@
 # CONVERTI
 
-The description of this tool is in Italian because this tool is designed for Italians (or for those who know Italian).
+Webapp per esercitarsi con la conversione fonetica (Major System) in italiano, inglese, spagnolo e francese. Si installa anche come app e funziona senza connessione.
 
-Webapp per esercitarsi con la conversione fonetica (The major system), in lingua italiana.
+*A web game for practicing the Major System in Italian, [English](https://converti.alongale.com/en/) and [Spanish](https://converti.alongale.com/es/).*
 
 🔗 **[Live Demo](https://converti.alongale.com/)** (sito live)
 🔗 **[Allenamento conversione fonetica](https://converti.alongale.com/allenamento-conversione-fonetica.html)** (guida pratica)
@@ -57,52 +57,47 @@ POLSO   950
 ```
 
 
-## Caratteristiche dell'app
+## Lingue
+Ogni lingua ha il proprio codice, le proprie regole e i propri dizionari.
 
-✅ **Due sezioni principali:** GAME e LAB  
-✅ **In GAME:** doppia modalità "DA NUMERI" e "DA PAROLE"  
-✅ **In LAB:** conversione libera numeri ⇄ parole  
-✅ **Dizionari personalizzabili:** grande + comune  
-✅ **Import/Export dizionari (.txt)** dalle impostazioni  
-✅ **Salvataggio automatico locale su IndexedDB**  
-✅ **Compatibile con dispositivi mobili**
+| | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Italiano | S, SC, Z | T, D | N, GN | M | R | L, GL | C, G dolci | C, G dure, K | F, V | P, B |
+| English | S, Z | T, D, TH | N | M | R | L | CH, SH, J | K, hard G | F, V | P, B |
+| Español | R, RR | T, D | N, Ñ | M | C fuerte, K, Q | L, LL, Y | S, Z, C suave | F | CH, G, J | B, V, P |
 
----
+- **Inglese:** la scrittura non basta, quindi per le parole del dizionario vale la pronuncia americana (*knight* = 21, *ring* = 427). Le regole di scrittura servono solo per le parole sconosciute.
+- **Spagnolo:** le fonti non concordano sulla J; qui vale 8 come la G, perché ha lo stesso suono.
+- **Francese:** contano i suoni, secondo le pronunce di Lexique: lettere mute, vocali nasali e il suono di *fille* non valgono cifre (*temps* = 1, *fille* = 8).
 
-## 🕹 **GAME: come si gioca?**
-### 🎮 **Modalità "DA NUMERI"**
-- Un numero casuale viene mostrato.
-- Devi trovare una o più parole che corrispondono a quel numero secondo le regole della conversione fonetica.
-- Se le parole sono valide, verrà mostrato un nuovo numero.
-- Ogni 3 risposte giuste, il livello si alza e i numeri si allungano.
+## Gioco
+- **Da numeri:** trova una o più parole con i suoni del numero.
+- **Da parole:** scrivi il numero corrispondente.
+- A tempo o senza tempo, con difficoltà crescente (un suono in più ogni 3 risposte giuste) o fissa.
+- **Lezione iniziale:** le dieci cifre, due alla volta, con domande a scelta.
+- **Sfida del giorno:** cinque domande ricavate dalla data, uguali per chi gioca nella stessa lingua.
+- “Salta” mostra una soluzione; gli errori si ripassano con “Ripassa gli errori”.
 
-### 🎮 **Modalità "DA PAROLE"**
-- Ti viene mostrata una o più parole casuali.
-- Devi scrivere il numero corrispondente secondo le regole della conversione fonetica.
-- Ogni 3 risposte corrette, aumentano le parole da convertire.
+## Lab
+- **Converti:** da un numero, una data o un telefono a frasi pronte, o composte una parola alla volta. Da una parola al numero, lettera per lettera.
+- **Tabella 00–99:** una parola personale per ogni numero, con allenamento.
+- **Salvati:** frasi con una nota, solo su questo dispositivo.
 
----
+## Dizionari
+Il dizionario grande controlla che le parole esistano; quello comune fornisce domande e idee. Dalle impostazioni si possono esportare e sostituire (`.txt`, una parola per riga). Il dizionario comune si carica per primo e basta per iniziare; quello grande arriva in sottofondo. Restano nel browser (IndexedDB). Crediti in [dictionaries/CREDITS.txt](dictionaries/CREDITS.txt).
 
-## 🧪 **LAB: conversione libera**
-La sezione **LAB** è pensata per allenarsi senza timer e testare conversioni in modo rapido:
+## Sviluppo
+Il sito è statico. Home, guida, privacy e sitemap sono **generate**: non modificarle a mano.
 
-- **Input unico:** inserisci numeri o testo, Converti rileva automaticamente il tipo di conversione.
-- **Numeri → parole:** mostra possibili combinazioni (tabella o grafo, in base alla lunghezza).
-- **Parole → numeri:** converte direttamente la parola/frase in codice numerico.
-- **Supporto dizionario:** in LAB la tabella numeri → parole usa il dizionario comune; nella vista a grafo puoi selezionare in ogni momento dizionario comune o grande.
+| Cosa cambiare | Dove |
+| --- | --- |
+| Testi delle pagine | `tools/page-texts.mjs` |
+| Regole, tabella 00–99 e testi di gioco | `js/lang/<lingua>.js` |
+| Partita, sfida, lezione, Lab, dizionari | `js/game.js`, `js/daily.js`, `js/learn.js`, `js/lab.js`, `js/dictionaries.js` |
+| Immagini per le condivisioni (servono Chrome e internet) | `node tools/build-share-images.mjs` |
 
----
+```bash
+node tools/build-pages.mjs
+```
 
-## 📚 **Dizionari: come funzionano**
-Converti utilizza due dizionari separati:
-
-- **Dizionario grande:** usato per validare le parole in GAME "DA NUMERI" quando è attiva l'opzione "Solo parole esistenti"; in LAB è selezionabile nella vista a grafo.
-- **Dizionario comune:** usato per estrarre parole più frequenti in GAME "DA PAROLE"; in LAB è la base iniziale per numeri → parole e resta selezionabile nella vista a grafo.
-
-### Import/Export dizionari
-Dalle impostazioni puoi:
-
-- **Esportare** un dizionario in formato `.txt` (una parola per riga).
-- **Importare** un file `.txt` personalizzato per sostituire il dizionario corrente.
-
-I dizionari importati vengono salvati localmente nel browser tramite **IndexedDB**.
+Prima di pubblicare aggiorna `VERSION` in `tools/build-pages.mjs`. Se cambi le regole o le parole, rigenera i dizionari con `tools/build-dictionaries.mjs` e aumenta `dictionaryVersions` nel file della lingua.

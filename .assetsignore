@@ -1,0 +1,17 @@
+# File che non devono essere pubblicati sul sito (stessa sintassi di .gitignore)
+.git
+.github
+.gitignore
+.assetsignore
+.agents
+.claude
+.codex
+.wrangler
+.dev.vars*
+.env*
+node_modules
+wrangler.jsonc
+readme.md
+tools
+android
+store

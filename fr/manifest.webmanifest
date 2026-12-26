@@ -1,0 +1,36 @@
+{
+  "id": "/",
+  "name": "Converti",
+  "short_name": "Converti",
+  "description": "Converti est un jeu en ligne gratuit pour apprendre le grand système (code chiffres-sons) : transformez les nombres en mots et trouvez des phrases pour retenir dates et numéros.",
+  "lang": "fr",
+  "start_url": "/fr/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "/images/icon-192.png?v=20261226-14",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/icon-512.png?v=20261226-14",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/icon-maskable-512.png?v=20261226-14",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
