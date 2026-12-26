@@ -9,7 +9,7 @@ import { SITE, texts } from "./page-texts.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const UPDATED = "2026-12-26";
 // Da cambiare a ogni pubblicazione, così i browser scaricano i file nuovi.
-const VERSION = "20261226-17";
+const VERSION = "20261226-18";
 const LANGUAGES = Object.keys(texts);
 
 function loadLanguage(code) {
@@ -35,9 +35,11 @@ function checkExamples(code, t, lang, convert) {
   Object.entries(lang.lesson).forEach(([digit, { words }]) => words.forEach((word) => check(word, digit)));
 }
 
-const pageUrl = (code, page) => SITE + texts[code].folder + (page === "home" ? "" : texts[code].files[page]);
+// Online le pagine si aprono senza ".html": Cloudflare rimanda lì chi lo scrive.
+const address = (file) => file.replace(/\.html$/, "");
+const pageUrl = (code, page) => SITE + texts[code].folder + (page === "home" ? "" : address(texts[code].files[page]));
 const languagesWith = (page) => LANGUAGES.filter((code) => texts[code].files[page]);
-const pageHref = (from, to, page) => (texts[from].folder ? "../" : "./") + texts[to].folder + texts[to].files[page];
+const pageHref = (from, to, page) => (texts[from].folder ? "../" : "./") + texts[to].folder + (page === "home" ? "" : address(texts[to].files[page]));
 const attribute = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 function head(code, page, title, description, extra = "") {
@@ -137,7 +139,7 @@ function homePage(code, lang) {
 
   <header class="header">
     <button id="lab-toggle" class="lab-toggle" type="button">${ui.lab}</button>
-    <h1 class="title">CONVERTI</h1>
+    <p class="title">CONVERTI</p>
     <div class="header-actions">
       <button type="button" class="icon" id="help-icon" aria-label="${t.help}">?</button>
       <button type="button" class="icon" id="settings-icon" aria-label="${t.settings}">
@@ -157,7 +159,7 @@ function homePage(code, lang) {
     ${list(t.rules)}
     <p class="popup-links">
       <button type="button" id="lesson-again" class="small-button">${t.lessonAgain}</button>
-      <a href="./${t.files.guide}">${t.readGuide}</a>
+      <a href="./${address(t.files.guide)}">${t.readGuide}</a>
     </p>
   </div>
 
@@ -195,6 +197,8 @@ function homePage(code, lang) {
     <div id="loading-message" role="status"></div>
 
     <section id="play-section" class="app-section active">
+      <h1 class="home-heading">${t.homeHeading}</h1>
+
       <div id="lesson-card" class="home-row" hidden>
         <h2>${t.lessonTitle}</h2>
         <button type="button" id="lesson-start" class="small-button is-main"></button>
@@ -332,7 +336,7 @@ ${["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].map((digit) => `        <di
 
   <footer class="page-footer">
     ${languageLinks(code, "home")}
-    <nav><a href="./${t.files.guide}">${t.guideLink}</a> <a href="./${t.files.privacy}">${t.privacyLink}</a></nav>
+    <nav><a href="./${address(t.files.guide)}">${t.guideLink}</a> <a href="./${address(t.files.privacy)}">${t.privacyLink}</a></nav>
   </footer>
 
 ${["install", "consent", "phonetics", `lang/${code}`, "dictionaries", "game", "daily", "lab", "learn", "app"].map((file) => `  <script src="${root}js/${file}.js?v=${VERSION}"></script>`).join("\n")}
@@ -351,7 +355,7 @@ function guidePage(code, lang) {
     datePublished: code === "it" ? "2026-04-26" : UPDATED, dateModified: UPDATED, inLanguage: code, mainEntityOfPage: pageUrl(code, "guide")
   })) + `<body>
   <main>
-    <a class="back" href="./index.html">&larr; ${t.back}</a>
+    <a class="back" href="./">&larr; ${t.back}</a>
     <h1>${g.heading}</h1>
     <p class="intro">${g.intro}</p>
 
@@ -363,7 +367,7 @@ function guidePage(code, lang) {
     ${list(t.rules)}
 
     <h2>${g.exampleTitle}</h2>
-    <p>${g.example}</p>${t.examplesPage ? `\n    <p><a href="./${t.files.examples}">${t.examplesPage.link}</a></p>` : ""}
+    <p>${g.example}</p>${t.examplesPage ? `\n    <p><a href="./${address(t.files.examples)}">${t.examplesPage.link}</a></p>` : ""}
 
     <h2 id="tabella">${g.tableTitle}</h2>
     <p>${g.table}</p>
@@ -383,11 +387,11 @@ ${pegs.join("\n")}
     <h2 id="import-export">${g.dictTitle}</h2>
     <p>${g.dict}</p>
 
-    <p><a class="button" href="./index.html">${g.cta}</a></p>
+    <p><a class="button" href="./">${g.cta}</a></p>
   </main>
   <footer>
     ${languageLinks(code, "guide")}
-    <a href="./${t.files.privacy}">${t.privacyLink}</a>
+    <a href="./${address(t.files.privacy)}">${t.privacyLink}</a>
   </footer>
   <script src="${t.folder ? "../" : "./"}js/install.js?v=${VERSION}"></script>
   <script src="${t.folder ? "../" : "./"}js/consent.js?v=${VERSION}"></script>
@@ -413,7 +417,7 @@ function examplesPage(code, lang) {
     ]
   })) + `<body>
   <main>
-    <a class="back" href="./index.html">&larr; ${t.back}</a>
+    <a class="back" href="./">&larr; ${t.back}</a>
     <h1>${e.heading}</h1>
     <p class="intro">${e.intro}</p>
 
@@ -432,11 +436,11 @@ ${sections(e.examples)}
     <h2 id="faq">${e.faqTitle}</h2>
 ${sections(e.faq)}
 
-    <p><a class="button" href="./index.html">${t.guide.cta}</a></p>
+    <p><a class="button" href="./">${t.guide.cta}</a></p>
   </main>
   <footer>
-    <a href="./${t.files.guide}">${t.guideLink}</a>
-    <a href="./${t.files.privacy}">${t.privacyLink}</a>
+    <a href="./${address(t.files.guide)}">${t.guideLink}</a>
+    <a href="./${address(t.files.privacy)}">${t.privacyLink}</a>
   </footer>
   <script src="${t.folder ? "../" : "./"}js/install.js?v=${VERSION}"></script>
   <script src="${t.folder ? "../" : "./"}js/consent.js?v=${VERSION}"></script>
@@ -457,7 +461,7 @@ function privacyPage(code) {
   };
   return head(code, "privacy", `${p.title} | Converti`, p.description) + `<body>
   <main>
-    <a class="back" href="./index.html">&larr; ${t.back}</a>
+    <a class="back" href="./">&larr; ${t.back}</a>
     <h1>${p.title}</h1>
     <p>${p.updated}</p>
 ${p.sections.map(([title, ...paragraphs]) => `\n    <h2>${title}</h2>\n${paragraphs.map(paragraph).join("\n")}`).join("\n")}

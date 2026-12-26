@@ -5,7 +5,7 @@ Webapp per esercitarsi con la conversione fonetica (Major System) in italiano, i
 *A web game for practicing the Major System in Italian, [English](https://converti.alongale.com/en/) and [Spanish](https://converti.alongale.com/es/).*
 
 🔗 **[Live Demo](https://converti.alongale.com/)** (sito live)
-🔗 **[Allenamento conversione fonetica](https://converti.alongale.com/allenamento-conversione-fonetica.html)** (guida pratica)
+🔗 **[Allenamento conversione fonetica](https://converti.alongale.com/allenamento-conversione-fonetica)** (guida pratica)
 
 ---
 

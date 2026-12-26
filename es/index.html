@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <!-- Pagina generata da tools/build-pages.mjs: modifica i testi in tools/page-texts.mjs. -->
-<html lang="es" data-root="../" data-privacy="../es/privacidad.html">
+<html lang="es" data-root="../" data-privacy="../es/privacidad">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
-  <title>Converti | Juego del Código Fonético para Memorizar Números</title>
-  <meta name="description" content="Converti es un juego online gratuito para aprender el código fonético: convierte números en palabras, palabras en números y encuentra frases para recordar fechas y teléfonos." />
+  <title>Converti: juego del código fonético para recordar números</title>
+  <meta name="description" content="Juego online gratuito para aprender el código fonético: convierte números en palabras y encuentra frases para recordar fechas y teléfonos." />
   <meta name="author" content="moorada" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <link rel="canonical" href="https://converti.alongale.com/es/" />
@@ -17,8 +17,8 @@
   <meta property="og:locale" content="es_ES" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Converti" />
-  <meta property="og:title" content="Converti | Juego del Código Fonético para Memorizar Números" />
-  <meta property="og:description" content="Converti es un juego online gratuito para aprender el código fonético: convierte números en palabras, palabras en números y encuentra frases para recordar fechas y teléfonos." />
+  <meta property="og:title" content="Converti: juego del código fonético para recordar números" />
+  <meta property="og:description" content="Juego online gratuito para aprender el código fonético: convierte números en palabras y encuentra frases para recordar fechas y teléfonos." />
   <meta property="og:url" content="https://converti.alongale.com/es/" />
   <meta property="og:image" content="https://converti.alongale.com/images/share-es.png" />
   <meta property="og:image:type" content="image/png" />
@@ -26,24 +26,24 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Converti: 42 se convierte en cuna" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/favicon/favicon.ico?v=20261226-17" sizes="any" />
-  <link rel="icon" href="/favicon/favicon.svg?v=20261226-17" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/images/icon-180.png?v=20261226-17" />
+  <link rel="icon" href="/favicon/favicon.ico?v=20261226-18" sizes="any" />
+  <link rel="icon" href="/favicon/favicon.svg?v=20261226-18" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/images/icon-180.png?v=20261226-18" />
   <link rel="manifest" href="../manifest.webmanifest" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/style.css?v=20261226-17" />
-  <link rel="stylesheet" href="../css/consent.css?v=20261226-17" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Converti","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://converti.alongale.com/es/","inLanguage":"es","description":"Converti es un juego online gratuito para aprender el código fonético: convierte números en palabras, palabras en números y encuentra frases para recordar fechas y teléfonos.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+  <link rel="stylesheet" href="../css/style.css?v=20261226-18" />
+  <link rel="stylesheet" href="../css/consent.css?v=20261226-18" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Converti","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://converti.alongale.com/es/","inLanguage":"es","description":"Juego online gratuito para aprender el código fonético: convierte números en palabras y encuentra frases para recordar fechas y teléfonos.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
 <body>
   <div id="custom-alert" role="status" aria-live="polite"></div>
 
   <header class="header">
     <button id="lab-toggle" class="lab-toggle" type="button">Lab</button>
-    <h1 class="title">CONVERTI</h1>
+    <p class="title">CONVERTI</p>
     <div class="header-actions">
       <button type="button" class="icon" id="help-icon" aria-label="Cómo funciona">?</button>
       <button type="button" class="icon" id="settings-icon" aria-label="Ajustes">
@@ -83,7 +83,7 @@
     </ul>
     <p class="popup-links">
       <button type="button" id="lesson-again" class="small-button">Repetir la lección</button>
-      <a href="./guia-codigo-fonetico.html">Leer la guía completa</a>
+      <a href="./guia-codigo-fonetico">Leer la guía completa</a>
     </p>
   </div>
 
@@ -141,6 +141,8 @@
     <div id="loading-message" role="status"></div>
 
     <section id="play-section" class="app-section active">
+      <h1 class="home-heading">El juego del código fonético para recordar números</h1>
+
       <div id="lesson-card" class="home-row" hidden>
         <h2>¿Es tu primera vez?</h2>
         <button type="button" id="lesson-start" class="small-button is-main"></button>
@@ -288,22 +290,22 @@
   </main>
 
   <footer class="page-footer">
-    <nav class="languages" aria-label="Idioma"><a href="../index.html" hreflang="it" lang="it">Italiano</a>
-        <a href="../en/index.html" hreflang="en" lang="en">English</a>
-        <a href="../es/index.html" hreflang="es" lang="es" aria-current="page">Español</a>
-        <a href="../fr/index.html" hreflang="fr" lang="fr">Français</a></nav>
-    <nav><a href="./guia-codigo-fonetico.html">Guía</a> <a href="./privacidad.html">Privacidad y cookies</a></nav>
+    <nav class="languages" aria-label="Idioma"><a href="../" hreflang="it" lang="it">Italiano</a>
+        <a href="../en/" hreflang="en" lang="en">English</a>
+        <a href="../es/" hreflang="es" lang="es" aria-current="page">Español</a>
+        <a href="../fr/" hreflang="fr" lang="fr">Français</a></nav>
+    <nav><a href="./guia-codigo-fonetico">Guía</a> <a href="./privacidad">Privacidad y cookies</a></nav>
   </footer>
 
-  <script src="../js/install.js?v=20261226-17"></script>
-  <script src="../js/consent.js?v=20261226-17"></script>
-  <script src="../js/phonetics.js?v=20261226-17"></script>
-  <script src="../js/lang/es.js?v=20261226-17"></script>
-  <script src="../js/dictionaries.js?v=20261226-17"></script>
-  <script src="../js/game.js?v=20261226-17"></script>
-  <script src="../js/daily.js?v=20261226-17"></script>
-  <script src="../js/lab.js?v=20261226-17"></script>
-  <script src="../js/learn.js?v=20261226-17"></script>
-  <script src="../js/app.js?v=20261226-17"></script>
+  <script src="../js/install.js?v=20261226-18"></script>
+  <script src="../js/consent.js?v=20261226-18"></script>
+  <script src="../js/phonetics.js?v=20261226-18"></script>
+  <script src="../js/lang/es.js?v=20261226-18"></script>
+  <script src="../js/dictionaries.js?v=20261226-18"></script>
+  <script src="../js/game.js?v=20261226-18"></script>
+  <script src="../js/daily.js?v=20261226-18"></script>
+  <script src="../js/lab.js?v=20261226-18"></script>
+  <script src="../js/learn.js?v=20261226-18"></script>
+  <script src="../js/app.js?v=20261226-18"></script>
 </body>
 </html>

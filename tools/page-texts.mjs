@@ -8,8 +8,8 @@ export const texts = {
     // Pagina con gli esempi svolti: per ora solo in italiano.
     examplesPage: {
       link: "Esempi svolti: date, PIN e numeri lunghi",
-      title: "Sistema maggiore: esempi svolti per memorizzare numeri, date e PIN",
-      description: "Come memorizzare numeri con il sistema maggiore in tre passi: esempi svolti (date, PIN, numeri lunghi), errori comuni e domande frequenti. Conversione fonetica in italiano.",
+      title: "Come memorizzare numeri, date e PIN: esempi svolti",
+      description: "Come memorizzare numeri con il sistema maggiore in tre passi: esempi svolti con date, PIN e numeri lunghi, errori comuni e domande frequenti.",
       heading: "Sistema maggiore: come memorizzare numeri, date e PIN (esempi svolti)",
       intro: "Il <strong>sistema maggiore</strong> (o <strong>conversione fonetica</strong>) trasforma i numeri in suoni, e i suoni in parole che si ricordano molto meglio di una sequenza di cifre. In questa pagina trovi il metodo in tre passi e quattro esempi svolti, dalla data storica alla cifra pigreco.",
       methodTitle: "Il metodo in tre passi",
@@ -26,7 +26,7 @@ export const texts = {
         ["3. Un PIN: 0531", "<code>05</code> = S + L: <code>sale</code>. <code>31</code> = M + T: <code>moto</code>. Scena: sale versato su una moto. Così il PIN non lo scrivi da nessuna parte."],
         ["4. Un numero lungo: 314159", "Sono le prime cifre di pi greco. Tre blocchi: <code>31</code> (moto), <code>41</code> (R + T: <code>rete</code>), <code>59</code> (L-P = <code>lupo</code>). Scena: una moto resta impigliata in una rete e un lupo la guarda. Il numero è moto-rete-lupo."],
       ],
-      more: "Per scegliere in fretta le parole puoi usare la <a href=\"./allenamento-conversione-fonetica.html#tabella\">tabella 00–99</a> della guida.",
+      more: "Per scegliere in fretta le parole puoi usare la <a href=\"./allenamento-conversione-fonetica#tabella\">tabella 00–99</a> della guida.",
       mistakesTitle: "Errori comuni",
       mistakes: [
         "<strong>Contare le lettere invece dei suoni.</strong> «Ragno» ha una G e una N, ma GN è un unico suono: vale 2, quindi ragno = 42.",
@@ -46,8 +46,9 @@ export const texts = {
       // Parole usate nella pagina: il generatore controlla che valgano davvero queste cifre.
       check: { toro: "14", pane: "92", toga: "17", fibbia: "89", sale: "05", moto: "31", rete: "41", lupo: "59", ragno: "42", cena: "62", cane: "72", figlio: "85", scena: "02", tetto: "11" }
     },
-    title: "Converti | Gioco di Conversione Fonetica e Allenamento Sistema Maggiore",
-    description: "Converti è un gioco online gratuito per la conversione fonetica: allenamento pratico del sistema maggiore, esercizi numeri-parole e sfide a tempo per migliorare memoria e velocità.",
+    title: "Converti: gioco di conversione fonetica per ricordare i numeri",
+    homeHeading: "Il gioco di conversione fonetica per ricordare i numeri",
+    description: "Gioco online gratuito per imparare la conversione fonetica (sistema maggiore): trasforma i numeri in parole e ricorda date, PIN e telefoni.",
     help: "Come funziona", settings: "Impostazioni", close: "Chiudi finestra", mode: "Modalità", language: "Lingua",
     duration: "Durata partita", difficulty: "Difficoltà", progressive: "Difficoltà crescente", fixed: "Suoni per domanda",
     submit: "Invia", skip: "Salta", stop: "Termina", log: "Risposte date", score: "Punti",
@@ -74,7 +75,7 @@ export const texts = {
     lessonTitle: "Prima volta qui?", lessonHelp: "Impara le dieci cifre in pochi minuti, due alla volta.", lessonDismiss: "Le conosco già", lessonAgain: "Rifai la lezione",
     shareImage: { number: "72", word: "cane", line: "Il gioco che trasforma i numeri in parole", alt: "Converti: 72 diventa cane" },
     guide: {
-      title: "Conversione fonetica: guida completa e allenamento | Converti",
+      title: "Conversione fonetica: guida e tabella 00–99 | Converti",
       description: "Guida pratica alla conversione fonetica (sistema maggiore): regole, tabella 00–99, metodo di allenamento e uso di Converti.",
       heading: "Conversione fonetica: guida completa",
       intro: "Regole, tabella 00–99 e un metodo semplice per allenarti a ricordare i numeri.",
@@ -106,8 +107,9 @@ export const texts = {
   en: {
     folder: "en/", locale: "en_US", languageName: "English",
     files: { home: "index.html", guide: "major-system-guide.html", privacy: "privacy.html" },
-    title: "Converti | Major System Game and Number Memory Trainer",
-    description: "Converti is a free online game for learning the Major System: turn numbers into words, words into numbers, and find memorable phrases for dates and phone numbers.",
+    title: "Converti: Major System game to remember numbers",
+    homeHeading: "The Major System game for remembering numbers",
+    description: "Free online game for learning the Major System: turn numbers into words and find memorable phrases for dates, PINs and phone numbers.",
     help: "How it works", settings: "Settings", close: "Close", mode: "Mode", language: "Language",
     duration: "Game length", difficulty: "Difficulty", progressive: "Gets harder as you go", fixed: "Sounds per question",
     submit: "Enter", skip: "Skip", stop: "End game", log: "Your answers", score: "Points",
@@ -134,7 +136,7 @@ export const texts = {
     lessonTitle: "New here?", lessonHelp: "Learn the ten digits in a few minutes, two at a time.", lessonDismiss: "I know them already", lessonAgain: "Take the lesson again",
     shareImage: { number: "72", word: "coin", line: "The game that turns numbers into words", alt: "Converti: 72 becomes coin" },
     guide: {
-      title: "Major System guide: rules, 00–99 peg list and practice | Converti",
+      title: "Major System guide and 00–99 peg list | Converti",
       description: "A practical guide to the Major System for remembering numbers: the ten sounds, spelling traps, a 00–99 peg word list and a simple training plan.",
       heading: "The Major System: a complete guide",
       intro: "The rules, a 00–99 word list and a simple plan for learning to remember numbers.",
@@ -166,8 +168,9 @@ export const texts = {
   es: {
     folder: "es/", locale: "es_ES", languageName: "Español",
     files: { home: "index.html", guide: "guia-codigo-fonetico.html", privacy: "privacidad.html" },
-    title: "Converti | Juego del Código Fonético para Memorizar Números",
-    description: "Converti es un juego online gratuito para aprender el código fonético: convierte números en palabras, palabras en números y encuentra frases para recordar fechas y teléfonos.",
+    title: "Converti: juego del código fonético para recordar números",
+    homeHeading: "El juego del código fonético para recordar números",
+    description: "Juego online gratuito para aprender el código fonético: convierte números en palabras y encuentra frases para recordar fechas y teléfonos.",
     help: "Cómo funciona", settings: "Ajustes", close: "Cerrar ventana", mode: "Modo", language: "Idioma",
     duration: "Duración de la partida", difficulty: "Dificultad", progressive: "Dificultad creciente", fixed: "Sonidos por pregunta",
     submit: "Enviar", skip: "Saltar", stop: "Terminar", log: "Tus respuestas", score: "Puntos",
@@ -195,7 +198,7 @@ export const texts = {
     shareImage: { number: "42", word: "cuna", line: "El juego que convierte números en palabras", alt: "Converti: 42 se convierte en cuna" },
     guide: {
       title: "Código fonético: guía, tabla 00–99 y práctica | Converti",
-      description: "Guía práctica del código fonético para memorizar números: las diez cifras, las reglas del español, una tabla de palabras del 00 al 99 y un plan de práctica.",
+      description: "Guía del código fonético para memorizar números: las diez cifras, las reglas del español, una tabla del 00 al 99 y un plan de práctica.",
       heading: "El código fonético: guía completa",
       intro: "Las reglas, una tabla del 00 al 99 y un método sencillo para aprender a recordar números.",
       whatTitle: "Qué es", what: "El <strong>código fonético</strong>, o sistema mayor, convierte cada cifra en un sonido de consonante. Las vocales solo sirven para formar palabras fáciles de imaginar.",
@@ -226,8 +229,9 @@ export const texts = {
   fr: {
     folder: "fr/", locale: "fr_FR", languageName: "Français",
     files: { home: "index.html", guide: "guide-code-chiffres-sons.html", privacy: "confidentialite.html" },
-    title: "Converti | Jeu du Grand Système pour Mémoriser les Nombres",
-    description: "Converti est un jeu en ligne gratuit pour apprendre le grand système (code chiffres-sons) : transformez les nombres en mots et trouvez des phrases pour retenir dates et numéros.",
+    title: "Converti : jeu du grand système pour retenir les nombres",
+    homeHeading: "Le jeu du grand système pour retenir les nombres",
+    description: "Jeu en ligne gratuit pour apprendre le grand système (code chiffres-sons) : transformez les nombres en mots pour retenir dates et numéros.",
     help: "Comment ça marche", settings: "Réglages", close: "Fermer", mode: "Mode", language: "Langue",
     duration: "Durée de la partie", difficulty: "Difficulté", progressive: "Difficulté progressive", fixed: "Sons par question",
     submit: "Valider", skip: "Passer", stop: "Arrêter", log: "Vos réponses", score: "Points",
@@ -254,8 +258,8 @@ export const texts = {
     lessonTitle: "Première visite ?", lessonHelp: "Apprenez les dix chiffres en quelques minutes, deux par deux.", lessonDismiss: "Je les connais déjà", lessonAgain: "Refaire la leçon",
     shareImage: { number: "85", word: "vélo", line: "Le jeu qui transforme les nombres en mots", alt: "Converti : 85 devient vélo" },
     guide: {
-      title: "Grand système : guide du code chiffres-sons et table 00–99 | Converti",
-      description: "Guide pratique du grand système (code chiffres-sons) pour mémoriser les nombres : les dix sons, les pièges de l’orthographe, une table de rappel 00–99 et un plan d’entraînement.",
+      title: "Grand système : guide et table 00–99 | Converti",
+      description: "Guide du grand système (code chiffres-sons) pour mémoriser les nombres : les dix sons, les pièges, une table 00–99 et un plan d’entraînement.",
       heading: "Le grand système : guide complet du code chiffres-sons",
       intro: "Les règles, une table 00–99 et une méthode simple pour apprendre à retenir les nombres.",
       whatTitle: "Qu’est-ce que c’est ?", what: "Le <strong>grand système</strong>, ou <strong>code chiffres-sons</strong>, transforme chaque chiffre en un son de consonne. Les voyelles servent seulement à former des mots faciles à imaginer.",

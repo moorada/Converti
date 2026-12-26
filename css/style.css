@@ -135,6 +135,14 @@ p {
   letter-spacing: 0.04em;
 }
 
+.home-heading {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
 /* Tratto di penna rossa sotto il nome. */
 .title::after {
   content: "";
@@ -236,6 +244,7 @@ main {
   color: #fff;
 }
 
+.is-playing .home-heading,
 .is-playing .menu,
 .is-playing .home-row,
 .is-playing #resoconto,
