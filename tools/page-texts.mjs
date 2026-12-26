@@ -5,6 +5,8 @@ export const texts = {
   it: {
     folder: "", locale: "it_IT", languageName: "Italiano",
     files: { home: "index.html", guide: "allenamento-conversione-fonetica.html", privacy: "privacy.html" },
+    // Pagine scritte a mano, solo in italiano: collegate dalla guida e dalla mappa del sito.
+    extraPages: [["sistema-maggiore-esempi.html", "Esempi svolti: date, PIN e numeri lunghi"], ["parole-per-numeri-00-99.html", "Una parola per ogni numero da 00 a 99"]],
     title: "Converti | Gioco di Conversione Fonetica e Allenamento Sistema Maggiore",
     description: "Converti è un gioco online gratuito per la conversione fonetica: allenamento pratico del sistema maggiore, esercizi numeri-parole e sfide a tempo per migliorare memoria e velocità.",
     help: "Come funziona", settings: "Impostazioni", close: "Chiudi finestra", mode: "Modalità", language: "Lingua",

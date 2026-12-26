@@ -380,7 +380,9 @@ ${pegs.join("\n")}
     <h2 id="import-export">${g.dictTitle}</h2>
     <p>${g.dict}</p>
 
-    <p><a class="button" href="./index.html">${g.cta}</a></p>
+${t.extraPages ? `    ${list(t.extraPages.map(([file, label]) => `<a href="./${file}">${label}</a>`))}
+
+` : ""}    <p><a class="button" href="./index.html">${g.cta}</a></p>
   </main>
   <footer>
     ${languageLinks(code, "guide")}
@@ -452,9 +454,13 @@ function sitemap() {
 ${LANGUAGES.map((other) => `    <xhtml:link rel="alternate" hreflang="${other}" href="${pageUrl(other, page)}" />`).join("\n")}
     <lastmod>${UPDATED}</lastmod>
   </url>`));
+  const extra = LANGUAGES.flatMap((code) => (texts[code].extraPages || []).map(([file]) => `  <url>
+    <loc>${SITE}${texts[code].folder}${file}</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>`));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls.join("\n")}
+${[...urls, ...extra].join("\n")}
 </urlset>
 `;
 }
