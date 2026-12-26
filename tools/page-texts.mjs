@@ -4,9 +4,48 @@ export const SITE = "https://converti.alongale.com/";
 export const texts = {
   it: {
     folder: "", locale: "it_IT", languageName: "Italiano",
-    files: { home: "index.html", guide: "allenamento-conversione-fonetica.html", privacy: "privacy.html" },
-    // Pagine scritte a mano, solo in italiano: collegate dalla guida e dalla mappa del sito.
-    extraPages: [["sistema-maggiore-esempi.html", "Esempi svolti: date, PIN e numeri lunghi"], ["parole-per-numeri-00-99.html", "Una parola per ogni numero da 00 a 99"]],
+    files: { home: "index.html", guide: "allenamento-conversione-fonetica.html", examples: "sistema-maggiore-esempi.html", privacy: "privacy.html" },
+    // Pagina con gli esempi svolti: per ora solo in italiano.
+    examplesPage: {
+      link: "Esempi svolti: date, PIN e numeri lunghi",
+      title: "Sistema maggiore: esempi svolti per memorizzare numeri, date e PIN",
+      description: "Come memorizzare numeri con il sistema maggiore in tre passi: esempi svolti (date, PIN, numeri lunghi), errori comuni e domande frequenti. Conversione fonetica in italiano.",
+      heading: "Sistema maggiore: come memorizzare numeri, date e PIN (esempi svolti)",
+      intro: "Il <strong>sistema maggiore</strong> (o <strong>conversione fonetica</strong>) trasforma i numeri in suoni, e i suoni in parole che si ricordano molto meglio di una sequenza di cifre. In questa pagina trovi il metodo in tre passi e quattro esempi svolti, dalla data storica alla cifra pigreco.",
+      methodTitle: "Il metodo in tre passi",
+      method: "Ti serve solo la tabella delle dieci cifre. Se non l’hai ancora a mente, tienila a portata di mano:",
+      steps: [
+        "<strong>Dividi il numero</strong> in blocchi di due o tre cifre.",
+        "<strong>Trova una parola</strong> per ogni blocco: le sue consonanti, lette in ordine, devono dare quelle cifre. Le vocali le scegli tu.",
+        "<strong>Collega le parole</strong> in una scena buffa o in un percorso: più è assurda, più resta.",
+      ],
+      examplesTitle: "Esempi svolti",
+      examples: [
+        ["1. Una data: 1492", "Dividiamo in <code>14</code> e <code>92</code>. Per 14 servono T e R: <code>toro</code> (T-R). Per 92 servono P e N: <code>pane</code> (P-N). Scena: un toro che mangia pane. Quando ti chiedono l'anno, rileggi toro-pane e ottieni 1492."],
+        ["2. Un'altra data: 1789", "Blocchi <code>17</code> e <code>89</code>. 17 = T + G dura: <code>toga</code>. 89 = F + B: <code>fibbia</code> (la doppia B vale un solo 9). Scena: una toga chiusa con una grande fibbia."],
+        ["3. Un PIN: 0531", "<code>05</code> = S + L: <code>sale</code>. <code>31</code> = M + T: <code>moto</code>. Scena: sale versato su una moto. Così il PIN non lo scrivi da nessuna parte."],
+        ["4. Un numero lungo: 314159", "Sono le prime cifre di pi greco. Tre blocchi: <code>31</code> (moto), <code>41</code> (R + T: <code>rete</code>), <code>59</code> (L-P = <code>lupo</code>). Scena: una moto resta impigliata in una rete e un lupo la guarda. Il numero è moto-rete-lupo."],
+      ],
+      more: "Per scegliere in fretta le parole puoi usare la <a href=\"./allenamento-conversione-fonetica.html#tabella\">tabella 00–99</a> della guida.",
+      mistakesTitle: "Errori comuni",
+      mistakes: [
+        "<strong>Contare le lettere invece dei suoni.</strong> «Ragno» ha una G e una N, ma GN è un unico suono: vale 2, quindi ragno = 42.",
+        "<strong>Confondere C e G dolci e dure.</strong> «Cena» (6-2) e «cane» (7-2) iniziano con la stessa lettera ma hanno cifre diverse. Prima di E e I la C è dolce (6); prima di A, O, U (e in CH) è dura (7).",
+        "<strong>Contare le doppie due volte.</strong> «Fibbia» è F-B = 89, non F-B-B.",
+        "<strong>Dimenticare GLI e SC.</strong> «Figlio» = 85 (GLI vale 5). «Scena» = 02 (SC dolce vale 0).",
+        "<strong>Usare parole troppo astratte.</strong> Meglio «toro» di «tardi»: un oggetto concreto si immagina meglio di un concetto.",
+      ],
+      faqTitle: "Domande frequenti",
+      faq: [
+        ["Quanto tempo serve per imparare il sistema maggiore?", "La tabella delle dieci cifre si impara in una o due serate. Per convertire senza pensarci servono invece alcune settimane di pratica breve ma costante, anche solo dieci minuti al giorno."],
+        ["Le vocali contano nel sistema maggiore?", "No. Le vocali non hanno nessun valore numerico: servono solo a rendere le parole pronunciabili. Il codice viene dalle consonanti."],
+        ["Come si converte una parola con GN, GLI o SC?", "GN vale 2 (ragno = 42), GLI vale 5 (figlio = 85) e SC prima di E o I vale 0 (scena = 02). Conta sempre il suono, non le lettere scritte."],
+        ["Come si trattano le lettere doppie?", "Contano come un suono solo. In «fibbia» le due B valgono un solo 9, quindi fibbia = 89. «Tetto» è 11: la T iniziale vale 1 e la doppia TT finale vale un altro 1, non due."],
+        ["Il sistema maggiore funziona anche per numeri molto lunghi?", "Sì. Si divide il numero in blocchi da due o tre cifre, si trova una parola per ogni blocco e si legano le parole in una storia o le si colloca lungo un percorso familiare."],
+      ],
+      // Parole usate nella pagina: il generatore controlla che valgano davvero queste cifre.
+      check: { toro: "14", pane: "92", toga: "17", fibbia: "89", sale: "05", moto: "31", rete: "41", lupo: "59", ragno: "42", cena: "62", cane: "72", figlio: "85", scena: "02", tetto: "11" }
+    },
     title: "Converti | Gioco di Conversione Fonetica e Allenamento Sistema Maggiore",
     description: "Converti è un gioco online gratuito per la conversione fonetica: allenamento pratico del sistema maggiore, esercizi numeri-parole e sfide a tempo per migliorare memoria e velocità.",
     help: "Come funziona", settings: "Impostazioni", close: "Chiudi finestra", mode: "Modalità", language: "Lingua",

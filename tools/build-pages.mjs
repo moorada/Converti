@@ -9,7 +9,7 @@ import { SITE, texts } from "./page-texts.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const UPDATED = "2026-12-26";
 // Da cambiare a ogni pubblicazione, così i browser scaricano i file nuovi.
-const VERSION = "20261226-14";
+const VERSION = "20261226-15";
 const LANGUAGES = Object.keys(texts);
 
 function loadLanguage(code) {
@@ -31,19 +31,23 @@ function checkExamples(code, t, lang, convert) {
   };
   Object.entries(t.examples).forEach(([digit, words]) => words.split(", ").forEach((word) => check(word, digit)));
   check(t.guide.exampleWord, t.guide.exampleNumber);
+  Object.entries(t.examplesPage?.check || {}).forEach(([word, digits]) => check(word, digits));
   Object.entries(lang.lesson).forEach(([digit, { words }]) => words.forEach((word) => check(word, digit)));
 }
 
 const pageUrl = (code, page) => SITE + texts[code].folder + (page === "home" ? "" : texts[code].files[page]);
+const languagesWith = (page) => LANGUAGES.filter((code) => texts[code].files[page]);
 const pageHref = (from, to, page) => (texts[from].folder ? "../" : "./") + texts[to].folder + texts[to].files[page];
 const attribute = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 function head(code, page, title, description, extra = "") {
   const t = texts[code];
   const root = t.folder ? "../" : "./";
-  const alternates = LANGUAGES
-    .map((other) => `  <link rel="alternate" hreflang="${other}" href="${pageUrl(other, page)}" />`)
-    .join("\n");
+  const languages = languagesWith(page);
+  const alternates = [
+    ...languages.map((other) => `  <link rel="alternate" hreflang="${other}" href="${pageUrl(other, page)}" />`),
+    `  <link rel="alternate" hreflang="x-default" href="${pageUrl(languages.includes("en") ? "en" : code, page)}" />`
+  ].join("\n");
   return `<!DOCTYPE html>
 <!-- Pagina generata da tools/build-pages.mjs: modifica i testi in tools/page-texts.mjs. -->
 <html lang="${code}" data-root="${root}" data-privacy="${pageHref(code, code, "privacy")}">
@@ -56,9 +60,8 @@ function head(code, page, title, description, extra = "") {
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <link rel="canonical" href="${pageUrl(code, page)}" />
 ${alternates}
-  <link rel="alternate" hreflang="x-default" href="${pageUrl("en", page)}" />
   <meta property="og:locale" content="${t.locale}" />
-  <meta property="og:type" content="${page === "guide" ? "article" : "website"}" />
+  <meta property="og:type" content="${["guide", "examples"].includes(page) ? "article" : "website"}" />
   <meta property="og:site_name" content="Converti" />
   <meta property="og:title" content="${attribute(title)}" />
   <meta property="og:description" content="${attribute(description)}" />
@@ -360,9 +363,9 @@ function guidePage(code, lang) {
     ${list(t.rules)}
 
     <h2>${g.exampleTitle}</h2>
-    <p>${g.example}</p>
+    <p>${g.example}</p>${t.examplesPage ? `\n    <p><a href="./${t.files.examples}">${t.examplesPage.link}</a></p>` : ""}
 
-    <h2>${g.tableTitle}</h2>
+    <h2 id="tabella">${g.tableTitle}</h2>
     <p>${g.table}</p>
     <div class="pegs">
 ${pegs.join("\n")}
@@ -380,12 +383,59 @@ ${pegs.join("\n")}
     <h2 id="import-export">${g.dictTitle}</h2>
     <p>${g.dict}</p>
 
-${t.extraPages ? `    ${list(t.extraPages.map(([file, label]) => `<a href="./${file}">${label}</a>`))}
-
-` : ""}    <p><a class="button" href="./index.html">${g.cta}</a></p>
+    <p><a class="button" href="./index.html">${g.cta}</a></p>
   </main>
   <footer>
     ${languageLinks(code, "guide")}
+    <a href="./${t.files.privacy}">${t.privacyLink}</a>
+  </footer>
+  <script src="${t.folder ? "../" : "./"}js/install.js?v=${VERSION}"></script>
+  <script src="${t.folder ? "../" : "./"}js/consent.js?v=${VERSION}"></script>
+</body>
+</html>
+`;
+}
+
+function examplesPage(code, lang) {
+  const t = texts[code];
+  const e = t.examplesPage;
+  const sections = (items) => items.map(([title, text]) => `    <h3>${title}</h3>\n    <p>${text}</p>`).join("\n");
+  return head(code, "examples", e.title, e.description, jsonLd({
+    "@graph": [
+      {
+        "@type": "Article", headline: e.heading, author: { "@type": "Person", name: "moorada" },
+        datePublished: "2026-12-22", dateModified: UPDATED, inLanguage: code, mainEntityOfPage: pageUrl(code, "examples")
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: e.faq.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } }))
+      }
+    ]
+  })) + `<body>
+  <main>
+    <a class="back" href="./index.html">&larr; ${t.back}</a>
+    <h1>${e.heading}</h1>
+    <p class="intro">${e.intro}</p>
+
+    <h2 id="metodo">${e.methodTitle}</h2>
+    <p>${e.method}</p>
+    ${soundTable(t, lang)}
+    ${list(e.steps, "ol")}
+
+    <h2 id="esempi">${e.examplesTitle}</h2>
+${sections(e.examples)}
+    <p>${e.more}</p>
+
+    <h2 id="errori">${e.mistakesTitle}</h2>
+    ${list(e.mistakes)}
+
+    <h2 id="faq">${e.faqTitle}</h2>
+${sections(e.faq)}
+
+    <p><a class="button" href="./index.html">${t.guide.cta}</a></p>
+  </main>
+  <footer>
+    <a href="./${t.files.guide}">${t.guideLink}</a>
     <a href="./${t.files.privacy}">${t.privacyLink}</a>
   </footer>
   <script src="${t.folder ? "../" : "./"}js/install.js?v=${VERSION}"></script>
@@ -449,18 +499,14 @@ function serviceWorker() {
 }
 
 function sitemap() {
-  const urls = ["home", "guide"].flatMap((page) => LANGUAGES.map((code) => `  <url>
+  const urls = ["home", "guide", "examples"].flatMap((page) => languagesWith(page).map((code) => `  <url>
     <loc>${pageUrl(code, page)}</loc>
-${LANGUAGES.map((other) => `    <xhtml:link rel="alternate" hreflang="${other}" href="${pageUrl(other, page)}" />`).join("\n")}
+${languagesWith(page).map((other) => `    <xhtml:link rel="alternate" hreflang="${other}" href="${pageUrl(other, page)}" />`).join("\n")}
     <lastmod>${UPDATED}</lastmod>
-  </url>`));
-  const extra = LANGUAGES.flatMap((code) => (texts[code].extraPages || []).map(([file]) => `  <url>
-    <loc>${SITE}${texts[code].folder}${file}</loc>
-    <lastmod>2026-12-22</lastmod>
   </url>`));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...urls, ...extra].join("\n")}
+${urls.join("\n")}
 </urlset>
 `;
 }
@@ -472,6 +518,7 @@ for (const code of LANGUAGES) {
   fs.mkdirSync(path.join(ROOT, folder), { recursive: true });
   fs.writeFileSync(path.join(ROOT, folder, files.home), homePage(code, lang));
   fs.writeFileSync(path.join(ROOT, folder, files.guide), guidePage(code, lang));
+  if (files.examples) fs.writeFileSync(path.join(ROOT, folder, files.examples), examplesPage(code, lang));
   fs.writeFileSync(path.join(ROOT, folder, files.privacy), privacyPage(code));
   fs.writeFileSync(path.join(ROOT, folder, "manifest.webmanifest"), manifest(code));
 }
