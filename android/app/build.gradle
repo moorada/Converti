@@ -1,9 +1,7 @@
 plugins { id "com.android.application" version "9.5.3" }
 
-// Firma per il Play Store: vedi README.md. Senza questo file si crea solo la versione di prova.
-def signing = new Properties()
-def signingFile = rootProject.file("keystore.properties")
-if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+// Firma per il Play Store: la imposta firma.sh. Senza chiave si creano solo versioni non firmate.
+def keyFile = System.getenv("ALONGALE_KEY")
 
 android {
     namespace = "com.alongale.converti"
@@ -17,12 +15,12 @@ android {
         versionName = "1.0"
     }
     signingConfigs {
-        if (signingFile.exists()) {
+        if (keyFile) {
             release {
-                storeFile = rootProject.file(signing["storeFile"])
-                storePassword = signing["storePassword"]
-                keyAlias = signing["keyAlias"]
-                keyPassword = signing["keyPassword"]
+                storeFile = file(keyFile)
+                storePassword = System.getenv("ALONGALE_PASSWORD")
+                keyAlias = "alongale"
+                keyPassword = System.getenv("ALONGALE_PASSWORD")
             }
         }
     }
@@ -31,7 +29,7 @@ android {
             minifyEnabled = true
             shrinkResources = true
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt")
-            if (signingFile.exists()) signingConfig = signingConfigs.release
+            if (keyFile) signingConfig = signingConfigs.release
         }
     }
     // Tutte le lingue restano nell'app: l'indirizzo iniziale dipende dalla lingua del telefono.

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.alongale.converti",
+      "sha256_cert_fingerprints": [
+        "AE:53:6A:28:F9:96:57:A9:56:11:F0:77:A9:C1:28:85:44:7A:B3:35:10:33:7A:35:07:FE:4A:BD:BD:B5:E1:CF"
+      ]
+    }
+  }
+]

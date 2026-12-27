@@ -13,22 +13,7 @@ L'app di prova è `app/build/outputs/apk/debug/app-debug.apk`. Finché il sito n
 ## Pubblicarla
 
 1. **Pubblica il sito** con la versione nuova: l'app mostra quello che è online.
-2. **Crea la chiave di firma** e conservane una copia: serve per ogni aggiornamento.
-
-   ```bash
-   keytool -genkeypair -v -keystore converti.jks -alias converti -keyalg RSA -keysize 2048 -validity 10000
-   ```
-
-   Poi crea `android/keystore.properties` (Git lo ignora, come la chiave):
-
-   ```
-   storeFile=converti.jks
-   storePassword=...
-   keyAlias=converti
-   keyPassword=...
-   ```
-
-   `gradle bundleRelease` crea `app/build/outputs/bundle/release/app-release.aab`, il file da caricare in Play Console.
+2. **Crea il file firmato** con `./firma.sh`. La prima volta crea la chiave in `~/alongale-chiave` con una password scelta da te: conserva una copia di entrambe, servono per ogni aggiornamento. Il file da caricare in Play Console è `~/alongale-chiave/converti.aab`.
 3. **Collega app e sito.** In Play Console, nella sezione sulla firma dell'app, copia l'impronta SHA-256 della chiave di firma **dell'app** (quella di Google, non quella di caricamento). Crea nel sito `.well-known/assetlinks.json` e pubblicalo:
 
    ```json
