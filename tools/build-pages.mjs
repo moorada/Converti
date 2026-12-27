@@ -9,7 +9,7 @@ import { SITE, texts } from "./page-texts.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const UPDATED = "2026-12-26";
 // Da cambiare a ogni pubblicazione, così i browser scaricano i file nuovi.
-const VERSION = "20261226-18";
+const VERSION = "20261227-19";
 const LANGUAGES = Object.keys(texts);
 
 function loadLanguage(code) {
@@ -339,7 +339,7 @@ ${["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].map((digit) => `        <di
     <nav><a href="./${address(t.files.guide)}">${t.guideLink}</a> <a href="./${address(t.files.privacy)}">${t.privacyLink}</a></nav>
   </footer>
 
-${["install", "consent", "phonetics", `lang/${code}`, "dictionaries", "game", "daily", "lab", "learn", "app"].map((file) => `  <script src="${root}js/${file}.js?v=${VERSION}"></script>`).join("\n")}
+${["install", "consent", "phonetics", `lang/${code}`, "app-words", "dictionaries", "game", "daily", "lab", "learn", "app"].map((file) => `  <script src="${root}js/${file}.js?v=${VERSION}"></script>`).join("\n")}
 </body>
 </html>
 `;
@@ -492,7 +492,7 @@ function manifest(code) {
 function serviceWorker() {
   const versioned = [
     ...["style", "consent"].map((name) => `/css/${name}.css`),
-    ...["install", "consent", "phonetics", "dictionaries", "game", "daily", "lab", "learn", "app"].map((name) => `/js/${name}.js`),
+    ...["install", "consent", "phonetics", "app-words", "dictionaries", "game", "daily", "lab", "learn", "app"].map((name) => `/js/${name}.js`),
     ...LANGUAGES.map((code) => `/js/lang/${code}.js`),
     "/favicon/favicon.svg", "/images/icon-192.png"
   ].map((file) => `${file}?v=${VERSION}`);

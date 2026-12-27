@@ -196,14 +196,18 @@ async function loadDictionary(name) {
   return { data: buildDictionaryFromWords(complete ? oldWords : []), complete };
 }
 
-function setDictionary(name, { data, complete }) {
+function setDictionary(name, { data: loaded, complete }) {
+  // Solo nell'app Android (js/app-words.js); le parole importate dall'utente non si toccano.
+  const isImportedList = Object.values(loaded).some((words) => typeof words !== "string");
+  const data = window.removeAppBlockedWords && !isImportedList
+    ? window.removeAppBlockedWords(loaded, LANG.code)
+    : loaded;
   dictionaries[name] = data;
   dictionaryState[name] = complete ? "ready" : "failed";
   maxCodeLengths.delete(data);
 
   if (name === "big") {
-    const isImported = Object.values(data).some((words) => typeof words !== "string");
-    importedWords = isImported
+    importedWords = isImportedList
       ? new Set(getAllWords(data).flatMap((word) => cleanWord(word).toLowerCase().split(" ").map(LANG.normalize)))
       : null;
   }
