@@ -124,7 +124,7 @@ window.CONVERTI_LANG = (() => {
     "95": "ball", "96": "beach", "97": "book", "98": "beef", "99": "pipe"
   };
 
-  // Per ogni cifra, un appiglio per ricordarla e parole che contengono solo quel suono.
+  // For each digit, a hint to remember it and words with only that sound.
   const LESSON = {
     "1": { hint: "A T has one leg.", words: ["tie", "day", "the"] },
     "2": { hint: "An N has two legs.", words: ["no", "knee", "new"] },

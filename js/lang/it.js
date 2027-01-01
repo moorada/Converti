@@ -1,6 +1,6 @@
-// Italiano: "conversione fonetica".
+// Italian: "conversione fonetica".
 window.CONVERTI_LANG = (() => {
-  // "gl" davanti a "i" è dura (g + l) in glicine, geroglifico, negligente, anglicano...
+  // "gl" before "i" is hard (g + l) in glicine, geroglifico, negligente, anglicano...
   const hasHardGl = (before, rest) =>
     (before === "" && /^gli([cfpstu]|a$|om)/.test(rest))
     || before.endsWith("n")
@@ -22,7 +22,7 @@ window.CONVERTI_LANG = (() => {
     [/^r+/, "4"],
     [/^gl(?=i)/, "5", (before, rest) => !hasHardGl(before, rest)],
     [/^l+/, "5"],
-    // Parole inglesi in cui la C dolce si legge S.
+    // English words where soft C sounds like S.
     [/^c(?=e)/, "0", (before) => /(influen|freelan|performan)$/.test(before)],
     [/^(c+|g+)(?=[ei])/, "6"],
     [/^j/, "6", (before, rest) => before === "" && FOREIGN_J.test(rest)],
@@ -69,19 +69,19 @@ window.CONVERTI_LANG = (() => {
     "95": "palla", "96": "buccia", "97": "pacco", "98": "puffo", "99": "papà"
   };
 
-  // Varianti sempre accettate, oltre alla tabella.
+  // Variants always accepted, besides the table.
   const EXTRA_WORDS = [["16", "digei (dj)"], ["55", "lolla"], ["620", "gins (jeans)"], ["78", "caffe"], ["99", "papa"], ["1", "te"]];
 
-  // Le copie salvate prima del versionamento non dicono se sono originali o importate
-  // dall'utente. Riconosciamo le originali dal numero di parole (escluse quelle aggiunte
-  // dal codice) dei dizionari pubblicati finora; 0 indica una copia rimasta vuota.
+  // Copies saved before versioning do not say whether they are original or imported
+  // by the user. The originals are recognised by their word count (without the words added
+  // by the code) in the dictionaries published so far; 0 means a copy left empty.
   const LEGACY_ADDED_WORDS = ["jolly", "jack", "cd", "phon"];
   const LEGACY_DEFAULT_WORD_COUNTS = {
     big: [0, 952730, 952733, 952738, 952739, 986532, 986587],
     small: [0, 1099, 1132, 1146, 2481, 2563, 2568, 2569]
   };
 
-  // Per ogni cifra, un appiglio per ricordarla e parole che contengono solo quel suono.
+  // For each digit, a hint to remember it and words with only that sound.
   const LESSON = {
     "1": { hint: "La T ha una gamba sola.", words: ["tè", "dio", "due"] },
     "2": { hint: "La N ha due gambe.", words: ["neo", "anno", "uno"] },
@@ -104,7 +104,7 @@ window.CONVERTI_LANG = (() => {
     legacy: { addedWords: LEGACY_ADDED_WORDS, wordCounts: LEGACY_DEFAULT_WORD_COUNTS },
     databaseName: "twoDictDB",
     dictionaryPath: "dictionaries/",
-    // Da aumentare quando cambia il file: chi ha una copia salvata scarica la nuova.
+    // Raise when the file changes: anyone with a saved copy downloads the new one.
     dictionaryVersions: { big: 3, small: 3 },
     normalize: (word) => stripAccents(word).replace(/y/g, "i"),
     splitWord: (word) => alignToOriginal(word, splitWordSounds(stripAccents(word).replace(/y/g, "i"), RULES)),

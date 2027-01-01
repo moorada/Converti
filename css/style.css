@@ -1,4 +1,4 @@
-/* Converti, tema Quaderno. */
+/* Converti, Notebook theme. */
 
 :root {
   --paper: #fff;
@@ -50,7 +50,7 @@ input {
 
 button {
   cursor: pointer;
-  /* Evita lo zoom al doppio tocco. */
+  /* Prevents double-tap zoom. */
   touch-action: manipulation;
 }
 
@@ -60,7 +60,7 @@ p {
   margin: 0;
 }
 
-/* ---------- Pulsanti ---------- */
+/* ---------- Buttons ---------- */
 
 .button {
   display: inline-flex;
@@ -115,14 +115,14 @@ p {
   color: #fff;
 }
 
-/* ---------- Testata ---------- */
+/* ---------- Header ---------- */
 
 .header {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 8px;
-  /* Nell'app a schermo intero i comandi restano lontani dalla tacca. */
+  /* In the full-screen app the controls stay clear of the notch. */
   padding: max(10px, env(safe-area-inset-top)) 14px 10px;
   background: #fff;
   color: var(--blue);
@@ -143,7 +143,7 @@ p {
   text-wrap: balance;
 }
 
-/* Tratto di penna rossa sotto il nome. */
+/* Red pen stroke under the name. */
 .title::after {
   content: "";
   display: block;
@@ -187,7 +187,7 @@ p {
   background: var(--pale);
 }
 
-/* ---------- Struttura ---------- */
+/* ---------- Layout ---------- */
 
 main {
   width: 100%;
@@ -205,7 +205,7 @@ main {
   gap: 16px;
 }
 
-/* Le colonne non si allargano oltre lo schermo per una parola lunga. */
+/* A long word must not stretch the columns past the screen. */
 .app-section > * {
   min-width: 0;
 }
@@ -247,7 +247,7 @@ main {
 .is-playing .home-heading,
 .is-playing .menu,
 .is-playing .home-row,
-.is-playing #resoconto,
+.is-playing #answer-log,
 #play-section:not(.is-playing) .sounds,
 .is-playing-page .page-footer,
 .is-android-app .web-only {
@@ -338,7 +338,7 @@ main {
   transform: translateX(22px);
 }
 
-/* ---------- Lezione e sfida del giorno ---------- */
+/* ---------- Lesson and daily challenge ---------- */
 
 .home-row {
   display: flex;
@@ -494,7 +494,7 @@ main {
   color: var(--correction);
 }
 
-/* Spazio già pronto: la risposta non sposta i pulsanti. */
+/* Space reserved in advance: the answer does not move the buttons. */
 .lesson-feedback {
   display: grid;
   align-content: start;
@@ -505,7 +505,7 @@ main {
   font-weight: 600;
 }
 
-/* ---------- Partita ---------- */
+/* ---------- Game ---------- */
 
 #game-container {
   display: grid;
@@ -656,7 +656,7 @@ input::placeholder {
   opacity: 1;
 }
 
-/* Due righe sempre pronte: il messaggio non sposta nulla. */
+/* Two lines always reserved: the message moves nothing. */
 .feedback {
   display: grid;
   align-content: center;
@@ -712,7 +712,7 @@ input::placeholder {
   75% { transform: translateX(-4px); }
 }
 
-/* ---------- Lettere ---------- */
+/* ---------- Letters ---------- */
 
 .tile {
   display: inline-grid;
@@ -743,7 +743,7 @@ input::placeholder {
   container-type: inline-size;
 }
 
-/* L'altezza e la misura delle lettere le decide fitBoard() in js/game.js. */
+/* fitBoard() in js/game.js sets the height and the letter size. */
 #box {
   --tile-gap: 2px;
   display: grid;
@@ -784,7 +784,7 @@ input::placeholder {
   gap: var(--tile-gap);
 }
 
-/* ---------- Fine partita, risposte, suoni ---------- */
+/* ---------- End of game, answers, sounds ---------- */
 
 .summary {
   text-align: center;
@@ -872,7 +872,7 @@ input::placeholder {
   font-weight: 400;
 }
 
-#resoconto {
+#answer-log {
   max-height: 300px;
   padding: 6px 16px;
   overflow-y: auto;
@@ -881,12 +881,12 @@ input::placeholder {
   border-radius: 6px;
 }
 
-#resoconto p {
+#answer-log p {
   padding: 9px 0;
   overflow-wrap: anywhere;
 }
 
-#resoconto p + p {
+#answer-log p + p {
   border-top: 1px solid var(--rule);
 }
 
@@ -1249,7 +1249,7 @@ input::placeholder {
   font-weight: 600;
 }
 
-/* ---------- Finestre e avvisi ---------- */
+/* ---------- Dialogs and alerts ---------- */
 
 #overlay {
   display: none;
@@ -1449,7 +1449,7 @@ input::placeholder {
   text-decoration: none;
 }
 
-/* ---------- Scrittura a mano e dettagli comuni ---------- */
+/* ---------- Handwriting and shared details ---------- */
 
 :focus-visible,
 .popup :focus-visible,
@@ -1585,8 +1585,8 @@ h3,
   }
 }
 
-/* ---------- Partita con poco spazio (tastiera del telefono aperta) ---------- */
-/* Le classi le sceglie fitBoard() in js/game.js. */
+/* ---------- Game with little room (phone keyboard open) ---------- */
+/* fitBoard() in js/game.js picks the classes. */
 
 .is-snug #question-label,
 .is-snug #answer-tiles {

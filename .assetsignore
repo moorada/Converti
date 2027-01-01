@@ -1,4 +1,4 @@
-# File che non devono essere pubblicati sul sito (stessa sintassi di .gitignore)
+# Files that must not be published on the site (same syntax as .gitignore)
 .git
 .github
 .gitignore
@@ -11,7 +11,7 @@
 .env*
 node_modules
 wrangler.jsonc
-readme.md
+README.md
 tools
 android
 store

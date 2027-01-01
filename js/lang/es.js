@@ -1,5 +1,5 @@
-// Español: código fonético (0 = R), la tabla más usada en español (Lorayne, Campayo).
-// Las fuentes no coinciden en la J: aquí va con la G suave, que suena igual (8).
+// Spanish: código fonético (0 = R), the table most used in Spanish (Lorayne, Campayo).
+// Sources disagree on J: here it goes with soft G, which sounds the same (8).
 window.CONVERTI_LANG = (() => {
   const isStart = (before) => before === "";
   const J_SOUND_X = /^(mexic|texa|oaxac|ximena|xavier)/;
@@ -62,7 +62,7 @@ window.CONVERTI_LANG = (() => {
     "95": "bola", "96": "vaso", "97": "puf", "98": "bicho", "99": "bebé"
   };
 
-  // Per ogni cifra, un appiglio per ricordarla e parole che contengono solo quel suono.
+  // For each digit, a hint to remember it and words with only that sound.
   const LESSON = {
     "1": { hint: "La T tiene una pata.", words: ["té", "día", "oído"] },
     "2": { hint: "La N tiene dos patas.", words: ["no", "uña", "uno"] },

@@ -1,5 +1,5 @@
-// Crea in store/ le immagini per il Play Store: icona, copertina e schermate in ogni lingua.
-// Uso: avviare un server locale nella cartella del progetto, poi
+// Creates the Play Store images in store/: icon, feature graphic and screenshots in every language.
+// Usage: start a local server in the project folder, then
 //      node tools/build-store-images.mjs http://127.0.0.1:8000
 import fs from "node:fs";
 import os from "node:os";
@@ -44,7 +44,7 @@ async function openTab() {
     if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails).slice(0, 400));
   };
   const size = (width, height, scale) => send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: scale, mobile: true });
-  // Chrome disegna solo la scheda in primo piano: una foto alla volta.
+  // Chrome only draws the front tab: one shot at a time.
   const shoot = (file) => {
     const shot = lastShot.then(() => capture(file));
     lastShot = shot;
@@ -62,9 +62,9 @@ async function openTab() {
 
 const screens = {
   "1-home": "switchSection('play')",
-  "2-gioco": "startGame([{digits:'72',text:'72'}]); const w = getWords(dictionaries.small, '72')[0]; $('answer-input').value = w; updateAnswerTiles(); document.activeElement.blur()",
+  "2-game": "startGame([{digits:'72',text:'72'}]); const w = getWords(dictionaries.small, '72')[0]; $('answer-input').value = w; updateAnswerTiles(); document.activeElement.blur()",
   "3-lab": "finishGame('done'); switchSection('lab'); $('lab-unified-input').value = '12/05/1990'; runLabConversion(); document.activeElement.blur(); scrollTo(0, 0)",
-  "4-lezione": "openLesson(); scrollTo(0, 0)"
+  "4-lesson": "openLesson(); scrollTo(0, 0)"
 };
 
 async function shootLanguage(code) {
@@ -100,10 +100,10 @@ try {
     <main><h1>CONVERTI</h1><p><b>7</b> = C</p></main>`;
   await Promise.all([
     ...Object.keys(texts).map(shootLanguage),
-    shootPage(`<body style="margin:0"><img src="data:image/png;base64,${icon}" style="display:block">`, 512, 512, "icona-512.png"),
-    shootPage(cover, 1024, 500, "copertina-1024x500.png")
+    shootPage(`<body style="margin:0"><img src="data:image/png;base64,${icon}" style="display:block">`, 512, 512, "icon-512.png"),
+    shootPage(cover, 1024, 500, "feature-graphic-1024x500.png")
   ]);
-  console.log("Immagini create in store/");
+  console.log("Images created in store/");
 } finally {
   chrome.kill();
   await wait(500);

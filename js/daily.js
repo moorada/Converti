@@ -1,4 +1,4 @@
-// Sfida del giorno: cinque domande ricavate dalla data, uguali per chi gioca nella stessa lingua.
+// Daily challenge: five questions based on the date, the same for everyone playing in that language.
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DAILY_FIRST_DAY = Date.UTC(2026, 11, 26) / DAY_MS;
 const DAILY_MARKS = { right: "🟩", late: "🟨", skipped: "⬛" };
@@ -88,7 +88,7 @@ function renderDailyCard() {
   $("daily-streak").hidden = state.streak < 1;
   $("daily-streak").textContent = T.dailyStreak(state.streak);
   $("daily-start").textContent = isDone ? T.dailyShareButton : state.marks.length > 0 || state.missed ? T.dailyResume : T.dailyPlay;
-  // In inglese le risposte si giudicano dalla pronuncia, che arriva col dizionario grande.
+  // English answers are judged by pronunciation, which comes with the full dictionary.
   $("daily-start").disabled = !isDone
     && (dictionaryState.small === "loading" || (LANG.usesPronunciation && dictionaryState.big === "loading"));
 }
@@ -99,7 +99,7 @@ function initDaily() {
     if (state.lastDone === state.day) shareDaily(state);
     else startDaily();
   });
-  // Una scheda lasciata aperta passa alla sfida nuova quando si torna a guardarla.
+  // A tab left open moves to the new challenge when the user comes back to it.
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && !game.running) renderDailyCard();
   });

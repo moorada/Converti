@@ -1,4 +1,4 @@
-// Avvio, navigazione, finestre e avvisi.
+// Startup, navigation, dialogs and alerts.
 let toastTimer = null;
 let openedPopup = null;
 let popupOpener = null;
@@ -83,7 +83,7 @@ function trapPopupFocus(event) {
 
 function renderLoadingState() {
   const message = $("loading-message");
-  // Il dizionario grande arriva in sottofondo: avvisiamo solo se qualcosa va storto.
+  // The full dictionary loads in the background: only tell the user if something goes wrong.
   const hasFailed = Object.values(dictionaryState).includes("failed");
   message.replaceChildren();
   if (hasFailed) {
@@ -114,7 +114,7 @@ function initDictionarySettings() {
 
 document.addEventListener("DOMContentLoaded", async () => {
   const preferences = readStorage("preferences", {});
-  // "checkWords" è la chiave usata dalle versioni precedenti.
+  // "checkWords" is the key used by earlier versions.
   $("check-words").checked = preferences.checkWords ?? (localStorage.getItem("checkWords") !== "false");
   $("show-table").checked = preferences.showTable ?? true;
   ["check-words", "show-table"].forEach((id) => {
@@ -143,7 +143,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   await loadDictionaries(() => {
     renderLoadingState();
     if (!game.running) renderGameSettings();
-    // Aggiorna un risultato chiesto prima che il dizionario fosse pronto, senza perdere una frase in corso.
+    // Refresh a result requested before the dictionary was ready, without losing a phrase in progress.
     if ($("lab-unified-input").value && lab.parts.length === 0) runLabConversion();
   });
 });

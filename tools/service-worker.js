@@ -1,4 +1,4 @@
-// Permette di giocare senza connessione. Generato in sw.js da tools/build-pages.mjs.
+// Makes the game work offline. tools/build-pages.mjs generates sw.js from this file.
 const VERSION = __VERSION__;
 const SHELL = __SHELL__;
 const CACHE = `converti-${VERSION}`;
@@ -51,7 +51,7 @@ self.addEventListener("fetch", (event) => {
   } else if (FONT_HOSTS.includes(url.hostname)) {
     event.respondWith(openFile(request, FONTS));
   } else if (url.origin === self.location.origin && url.searchParams.has("v") && !url.pathname.startsWith("/dictionaries/")) {
-    // I dizionari sono già salvati a parte, in IndexedDB.
+    // Dictionaries are already stored separately, in IndexedDB.
     event.respondWith(openFile(request, CACHE));
   }
 });

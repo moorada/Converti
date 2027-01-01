@@ -1,5 +1,5 @@
-// Nell'app Android gli elenchi di parole non mostrano parolacce e insulti. Il sito resta completo.
-// Ogni riga è l'inizio di una parola da togliere: "$" indica che la parola finisce lì.
+// In the Android app the word lists leave out swear words and slurs. The site keeps every word.
+// Each entry is the start of a word to remove: "$" means the word ends there.
 (function () {
   if (!document.documentElement.classList.contains("is-android-app")) return;
 
@@ -36,7 +36,7 @@
   window.removeAppBlockedWords = (data, code) => {
     const stems = BLOCKED[code].trim().split(/\s+/).join("|");
     const blocked = new RegExp(`^(?:${stems})`, "i");
-    // Quasi tutti i codici non hanno nulla da togliere: questo controllo evita di dividerli in parole.
+    // Most codes have nothing to remove: this check avoids splitting them into words.
     const suspect = new RegExp(`(?:^|\\|)(?:${stems.replace(/\$/g, "(?:$|\\|)")})`, "i");
     const clean = {};
     Object.keys(data).forEach((key) => {

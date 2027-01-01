@@ -1,28 +1,28 @@
-// Permette di giocare senza connessione. Generato in sw.js da tools/build-pages.mjs.
-const VERSION = "20261227-19";
+// Makes the game work offline. tools/build-pages.mjs generates sw.js from this file.
+const VERSION = "20270101-20";
 const SHELL = [
   "/",
   "/en/",
   "/es/",
   "/fr/",
-  "/css/style.css?v=20261227-19",
-  "/css/consent.css?v=20261227-19",
-  "/js/install.js?v=20261227-19",
-  "/js/consent.js?v=20261227-19",
-  "/js/phonetics.js?v=20261227-19",
-  "/js/app-words.js?v=20261227-19",
-  "/js/dictionaries.js?v=20261227-19",
-  "/js/game.js?v=20261227-19",
-  "/js/daily.js?v=20261227-19",
-  "/js/lab.js?v=20261227-19",
-  "/js/learn.js?v=20261227-19",
-  "/js/app.js?v=20261227-19",
-  "/js/lang/it.js?v=20261227-19",
-  "/js/lang/en.js?v=20261227-19",
-  "/js/lang/es.js?v=20261227-19",
-  "/js/lang/fr.js?v=20261227-19",
-  "/favicon/favicon.svg?v=20261227-19",
-  "/images/icon-192.png?v=20261227-19"
+  "/css/style.css?v=20270101-20",
+  "/css/consent.css?v=20270101-20",
+  "/js/install.js?v=20270101-20",
+  "/js/consent.js?v=20270101-20",
+  "/js/phonetics.js?v=20270101-20",
+  "/js/app-words.js?v=20270101-20",
+  "/js/dictionaries.js?v=20270101-20",
+  "/js/game.js?v=20270101-20",
+  "/js/daily.js?v=20270101-20",
+  "/js/lab.js?v=20270101-20",
+  "/js/learn.js?v=20270101-20",
+  "/js/app.js?v=20270101-20",
+  "/js/lang/it.js?v=20270101-20",
+  "/js/lang/en.js?v=20270101-20",
+  "/js/lang/es.js?v=20270101-20",
+  "/js/lang/fr.js?v=20270101-20",
+  "/favicon/favicon.svg?v=20270101-20",
+  "/images/icon-192.png?v=20270101-20"
 ];
 const CACHE = `converti-${VERSION}`;
 const FONTS = "converti-fonts";
@@ -74,7 +74,7 @@ self.addEventListener("fetch", (event) => {
   } else if (FONT_HOSTS.includes(url.hostname)) {
     event.respondWith(openFile(request, FONTS));
   } else if (url.origin === self.location.origin && url.searchParams.has("v") && !url.pathname.startsWith("/dictionaries/")) {
-    // I dizionari sono già salvati a parte, in IndexedDB.
+    // Dictionaries are already stored separately, in IndexedDB.
     event.respondWith(openFile(request, CACHE));
   }
 });

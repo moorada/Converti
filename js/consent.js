@@ -1,8 +1,8 @@
-// Google Analytics viene caricato solo dopo il consenso esplicito dell'utente.
+// Google Analytics is loaded only after the user's explicit consent.
 (function () {
   const GA_ID = "G-KKYCT5V96P";
   const STORAGE_KEY = "analyticsConsent";
-  // Dopo sei mesi la scelta scade e viene chiesta di nuovo.
+  // The choice expires after six months and is asked again.
   const CHOICE_DURATION_MS = 182 * 24 * 60 * 60 * 1000;
   const TEXTS = {
     it: {
@@ -67,7 +67,7 @@
   function disableAnalytics() {
     window["ga-disable-" + GA_ID] = true;
 
-    // I cookie di Analytics possono essere impostati sul dominio principale.
+    // Analytics cookies may be set on the parent domain.
     const hostParts = window.location.hostname.split(".");
     document.cookie.split(";").forEach((cookie) => {
       const name = cookie.split("=")[0].trim();

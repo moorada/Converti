@@ -1,18 +1,18 @@
-// Dizionari, conversione con la lingua attiva e ricerca di frasi per un numero.
+// Dictionaries, conversion in the active language and phrases for a number.
 const LANG = window.CONVERTI_LANG;
 const T = LANG.ui;
 
-// "big" riconosce le parole esistenti, "small" contiene quelle comuni.
-// Nei file ogni codice ha le parole unite da "|", dalla più comune: è molto più veloce
-// da leggere di tanti elenchi separati. I dizionari importati usano invece elenchi.
+// "big" recognises existing words, "small" holds the common ones.
+// In the files each code has its words joined by "|", most common first: much faster
+// to read than many separate lists. Imported dictionaries use lists instead.
 const dictionaries = { small: {}, big: {} };
 const dictionaryState = { small: "loading", big: "loading" };
-// Solo per i dizionari importati, che possono contenere espressioni di più parole.
+// Only for imported dictionaries, which may contain multi-word entries.
 let importedWords = null;
 let knownCodes = null;
 let indexedDBInstance = null;
 
-/* ---------- Memoria locale ---------- */
+/* ---------- Local storage ---------- */
 
 function storageKey(name) {
   return `converti:${LANG.code}:${name}`;
@@ -37,7 +37,7 @@ function writeStorage(name, value) {
   }
 }
 
-/* ---------- Conversione ---------- */
+/* ---------- Conversion ---------- */
 
 function convert(text) {
   return convertText(text, LANG, knownCodes);
@@ -59,7 +59,7 @@ function getAllWords(dictionary) {
 
 /** Words are filed by code, so only those with the same sounds need checking. */
 function isKnownWord(word) {
-  // In francese "l'eau" vale se esiste "eau".
+  // In French "l'eau" is valid if "eau" exists.
   const base = LANG.elision ? word.replace(LANG.elision, "") : word;
   if (base !== word && isKnownWord(base)) return true;
   const target = LANG.normalize(word.toLowerCase());
@@ -69,7 +69,7 @@ function isKnownWord(word) {
     getWords(dictionary, code).some((entry) => LANG.normalize(cleanWord(entry).toLowerCase()) === target));
 }
 
-/* ---------- Caricamento ---------- */
+/* ---------- Loading ---------- */
 
 function openDatabase() {
   return new Promise((resolve, reject) => {
@@ -178,7 +178,7 @@ async function loadDictionary(name) {
     const isCurrent = record.source && record.version === LANG.dictionaryVersions[name];
     if (isCurrent) return { data: record.data, complete: true };
     if (isCustomDictionaryRecord(name, record)) {
-      // Le regole possono essere cambiate: ricalcoliamo i codici delle parole importate.
+      // The rules may have changed: recompute the codes of imported words.
       const data = buildDictionaryFromWords(getAllWords(record.data));
       await trySaveDictionary(name, data, "custom");
       return { data, complete: true };
@@ -197,7 +197,7 @@ async function loadDictionary(name) {
 }
 
 function setDictionary(name, { data: loaded, complete }) {
-  // Solo nell'app Android (js/app-words.js); le parole importate dall'utente non si toccano.
+  // Android app only (js/app-words.js); words imported by the user are left alone.
   const isImportedList = Object.values(loaded).some((words) => typeof words !== "string");
   const data = window.removeAppBlockedWords && !isImportedList
     ? window.removeAppBlockedWords(loaded, LANG.code)
@@ -212,7 +212,7 @@ function setDictionary(name, { data: loaded, complete }) {
       : null;
   }
 
-  // Finché il grande non arriva, il comune basta a riconoscere molte parole.
+  // Until the full dictionary arrives, the common one recognises many words.
   if (!LANG.usesPronunciation || (name === "small" && dictionaryState.big === "ready")) return;
   const codes = new Map();
   Object.keys(data).forEach((key) => {
@@ -261,7 +261,7 @@ function exportDictionary(name) {
   URL.revokeObjectURL(url);
 }
 
-/* ---------- Frasi per un numero ---------- */
+/* ---------- Phrases for a number ---------- */
 
 const maxCodeLengths = new WeakMap();
 
@@ -329,7 +329,7 @@ function suggestPhrases(number, count) {
     for (let attempt = 0; attempt < count * 16 && phrases.size < count; attempt++) {
       const phrase = composePhrase(number, dictionaries[name], minimum, attempt < count * 3 ? 0 : 1, 2);
       const words = phrase.split(" ");
-      // All'inizio cerchiamo frasi fatte di parole tutte diverse tra loro.
+      // First look for phrases whose words are all different.
       const repeats = words.some((word) => usedWords.has(word)) || new Set(words).size < words.length;
       if (repeats && attempt < count * 11) continue;
       phrases.add(phrase);

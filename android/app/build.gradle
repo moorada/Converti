@@ -1,6 +1,6 @@
 plugins { id "com.android.application" version "9.5.3" }
 
-// Firma per il Play Store: la imposta firma.sh. Senza chiave si creano solo versioni non firmate.
+// Play Store signing, set up by sign.sh. Without a key only unsigned versions are built.
 def keyFile = System.getenv("ALONGALE_KEY")
 
 android {
@@ -10,7 +10,7 @@ android {
         applicationId = "com.alongale.converti"
         minSdk = 26
         targetSdk = 36
-        // Da aumentare di 1 a ogni nuova versione caricata sul Play Store.
+        // Raise by 1 for every new version uploaded to the Play Store.
         versionCode = 1
         versionName = "1.0"
     }
@@ -32,7 +32,7 @@ android {
             if (keyFile) signingConfig = signingConfigs.release
         }
     }
-    // Tutte le lingue restano nell'app: l'indirizzo iniziale dipende dalla lingua del telefono.
+    // Keep every language in the app: the start address depends on the phone's language.
     bundle { language { enableSplit = false } }
 }
 

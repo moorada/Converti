@@ -1,10 +1,10 @@
-# Testi per la scheda del Play Store
+# Play Store listing texts
 
-Nome (30 caratteri al massimo): **Converti: numeri in parole** / **Converti: Major System** / **Converti: código fonético** / **Converti : chiffres et mots**
+Name (30 characters at most): **Converti: numeri in parole** / **Converti: Major System** / **Converti: código fonético** / **Converti : chiffres et mots**
 
 ## Italiano
 
-Breve: Ricorda date, PIN e telefoni trasformando i numeri in parole.
+Short: Ricorda date, PIN e telefoni trasformando i numeri in parole.
 
 I numeri si dimenticano, le immagini no. Con la conversione fonetica ogni cifra diventa un suono: 72 diventa "cane", 94 diventa "pera".
 
@@ -34,7 +34,7 @@ Free, no ads, no account.
 
 ## Español
 
-Breve: Recuerda fechas, PIN y teléfonos convirtiendo números en palabras.
+Short: Recuerda fechas, PIN y teléfonos convirtiendo números en palabras.
 
 Los números se olvidan; las imágenes, no. Con el código fonético cada cifra se convierte en un sonido: 42 es "cuna".
 
@@ -49,7 +49,7 @@ Gratis, sin anuncios y sin registro.
 
 ## Français
 
-Courte : Retenez dates, codes et téléphones en changeant les nombres en mots.
+Short: Retenez dates, codes et téléphones en changeant les nombres en mots.
 
 On oublie les nombres, pas les images. Avec le code chiffres-sons, chaque chiffre devient un son : 85 devient « vélo ».
 

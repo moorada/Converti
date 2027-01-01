@@ -53,7 +53,7 @@
   cursor: pointer;
 }
 
-/* Durante la partita coprirebbe la risposta: torna alla fine. Senza scelta non parte nessuna statistica. */
+/* It would cover the answer during a game, so it comes back at the end. Without a choice no statistics start. */
 .is-playing-page .consent-banner {
   display: none;
 }

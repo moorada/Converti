@@ -1,4 +1,4 @@
-// Partita: domande, risposte, tempo, record e ripasso degli errori.
+// Game: questions, answers, timer, best scores and practice of mistakes.
 const ANSWERS_PER_LEVEL = 3;
 const REVIEW_LIMIT = 60;
 
@@ -30,7 +30,7 @@ function createElement(tag, className, text) {
   return element;
 }
 
-/* ---------- Tessere ---------- */
+/* ---------- Tiles ---------- */
 
 /** One tile per character, keeping each word together. */
 function createTileRow(text) {
@@ -56,12 +56,12 @@ function updateAnswerTiles() {
   $("answer-tiles").replaceChildren(row);
 }
 
-/* ---------- Spazio fisso durante la partita ---------- */
+/* ---------- Fixed space during the game ---------- */
 
 const BOX_HEIGHT = { min: 84, tight: 44, max: 230 };
 const TILE_SIZE = { max: 84, split: 24, min: 16, last: 11 };
 
-// Dal più comodo al più stretto: si usa il primo che entra sopra la tastiera (stili in css/style.css).
+// From roomiest to tightest: the first that fits above the keyboard is used (styles in css/style.css).
 const BOARD_LAYOUTS = [[], ["is-snug"], ["is-snug", "is-pinned"], ["is-snug", "is-pinned", "is-tight"], ["is-snug", "is-pinned", "is-tight", "is-mini"]];
 
 function setBoardLayout(layout) {
@@ -77,7 +77,7 @@ function followViewport() {
 /** The question gets the room left on screen, the same for the whole game: answers never move the page. */
 function fitBoard() {
   const view = window.visualViewport;
-  if (view && view.scale > 1.05) return; // pagina ingrandita con le dita: non toccare nulla
+  if (view && view.scale > 1.05) return; // page zoomed with the fingers: change nothing
   if (!game.running || !$("play-section").classList.contains("active")) {
     setBoardLayout([]);
     return;
@@ -117,7 +117,7 @@ function fitQuestion() {
   for (let size = TILE_SIZE.min; size >= TILE_SIZE.last; size -= 1) if (fits(size, true)) return;
 }
 
-/* ---------- Impostazioni e schermata iniziale ---------- */
+/* ---------- Settings and start screen ---------- */
 
 function loadGameSettings() {
   const saved = readStorage("settings", {});
@@ -178,7 +178,7 @@ function renderGameSettings() {
   const hasSummary = !$("summary").hidden && !game.daily;
   const startLabel = game.mode === "numbers" ? T.startNumbers : T.startWords;
   $("start-button").textContent = hasSummary ? T.again : startLabel;
-  // In inglese le risposte si giudicano dalla pronuncia, che arriva col dizionario grande.
+  // English answers are judged by pronunciation, which comes with the full dictionary.
   const needsBig = LANG.usesPronunciation && game.mode === "numbers";
   $("start-button").disabled = dictionaryState.small === "loading" || (needsBig && dictionaryState.big === "loading");
   $("review-button").disabled = $("start-button").disabled;
@@ -189,11 +189,11 @@ function selectMode(mode) {
   game.mode = mode;
   game.daily = null;
   $("summary").hidden = true;
-  $("resoconto").hidden = true;
+  $("answer-log").hidden = true;
   readGameSettings();
 }
 
-/* ---------- Domande ---------- */
+/* ---------- Questions ---------- */
 
 function getLevel() {
   return game.progressive ? 1 + Math.floor(game.correct / ANSWERS_PER_LEVEL) : game.fixedLevel;
@@ -227,7 +227,7 @@ function showQuestion(question) {
   input.placeholder = isNumbers ? T.wordPlaceholder : T.numberPlaceholder;
   input.setAttribute("aria-label", input.placeholder);
   const box = $("box");
-  // Le tessere spezzano la parola: ai lettori di schermo la diamo intera.
+  // Tiles split the word: give it whole to screen readers.
   box.setAttribute("role", "img");
   box.setAttribute("aria-label", question.text);
   box.replaceChildren(createTileRow(question.text));
@@ -249,7 +249,7 @@ function nextQuestion() {
   showQuestion(question);
 }
 
-/* ---------- Partita ---------- */
+/* ---------- Game ---------- */
 
 function startGame(queue = null, daily = null) {
   Object.assign(game, {
@@ -262,8 +262,8 @@ function startGame(queue = null, daily = null) {
   $("play-section").classList.add("is-playing");
   document.body.classList.add("is-playing-page");
   $("summary").hidden = true;
-  $("resoconto").replaceChildren();
-  $("resoconto").hidden = true;
+  $("answer-log").replaceChildren();
+  $("answer-log").hidden = true;
   $("timer").hidden = !isTimed;
 
   const input = $("answer-input");
@@ -303,7 +303,7 @@ function setFeedback(kind, message) {
   fitFeedback();
 }
 
-/** Un messaggio lungo si rimpicciolisce per restare nel suo spazio. */
+/** A long message shrinks to stay within its space. */
 function fitFeedback() {
   const feedback = $("feedback");
   feedback.style.fontSize = "";
@@ -324,8 +324,8 @@ function addLogEntry(kind, question, answer) {
   const symbols = { right: "✅", wrong: "❌", unknown: "⁉️", skipped: "⏭️" };
   const line = createElement("p");
   line.append(`${symbols[kind]} `, createElement("strong", "", question), " ➜ ", createElement("strong", "", answer));
-  $("resoconto").hidden = false;
-  $("resoconto").prepend(line);
+  $("answer-log").hidden = false;
+  $("answer-log").prepend(line);
 }
 
 function saveReview(items, mode) {
@@ -375,7 +375,7 @@ function registerWrong(answer, message, kind = "wrong") {
   addLogEntry(kind, game.current.text, answer);
   flashBoard("incorrect");
   setFeedback(kind, message);
-  // La risposta resta, già selezionata: si può correggere o riscrivere subito.
+  // The answer stays, already selected: it can be fixed or retyped at once.
   $("answer-input").select();
 }
 
@@ -392,7 +392,7 @@ function checkWordsForNumber(text) {
   } else if (digits !== game.current.digits) {
     registerWrong(answer, T.wrongWord(answer, digits, game.current.digits));
   } else {
-    // Col dizionario ridotto rifiuteremmo parole valide: in quel caso non verifichiamo.
+    // With the reduced dictionary we would reject valid words, so we skip the check.
     const mustExist = $("check-words").checked && dictionaryState.big === "ready";
     const unknown = mustExist ? words.filter(({ word }) => !isKnownWord(word)).map(({ word }) => word) : [];
     if (unknown.length > 0) registerWrong(answer, T.unknownWord(unknown.join(", ")), "unknown");
@@ -446,7 +446,7 @@ function setGamePaused(paused) {
   game.paused = paused;
 }
 
-/* ---------- Fine partita ---------- */
+/* ---------- End of game ---------- */
 
 function finishGame(reason) {
   clearInterval(game.timer);
@@ -455,13 +455,13 @@ function finishGame(reason) {
   $("game-container").classList.add("is-mode-preview");
   $("play-section").classList.remove("is-playing");
   document.body.classList.remove("is-playing-page");
-  $("answer-input").blur(); // chiude la tastiera del telefono
+  $("answer-input").blur(); // closes the phone keyboard
   fitBoard();
 
-  // La sfida lasciata a metà si riprende: niente riepilogo.
+  // An unfinished challenge can be resumed: no summary.
   if (game.daily && reason === "stopped") {
     game.daily = null;
-    $("resoconto").hidden = true;
+    $("answer-log").hidden = true;
     renderGameSettings();
     showToast(T.dailyPaused);
     return;
@@ -531,7 +531,7 @@ function initGame() {
   window.addEventListener("resize", fitBoard);
   window.visualViewport?.addEventListener("resize", fitBoard);
   window.visualViewport?.addEventListener("scroll", followViewport);
-  // Toccare Invia o Salta non deve chiudere e riaprire la tastiera.
+  // Tapping Send or Skip must not close and reopen the keyboard.
   $("game-board").addEventListener("mousedown", (event) => {
     if (event.target.closest("button")) event.preventDefault();
   });
@@ -548,7 +548,7 @@ function initGame() {
     event.preventDefault();
     submitAnswer();
   });
-  // Senza questo, toccare un pulsante chiuderebbe la tastiera del telefono.
+  // Without this, tapping a button would close the phone keyboard.
   ["submit-btn", "skip-button"].forEach((id) => {
     $(id).addEventListener("pointerdown", (event) => event.preventDefault());
   });

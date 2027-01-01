@@ -1,18 +1,18 @@
-// Francese: code chiffres-sons (grand système). La grafia non basta per conoscere la
-// pronuncia: le parole del dizionario usano il codice dei loro suoni reali (Lexique);
-// le regole qui sotto servono per tutte le altre.
-// Scelte: le vocali nasali non contano (bon = 9), GN vale 2, NG inglese vale 27 e il
-// suono di Y e di ILL (fille) è una semivocale, quindi non vale nessuna cifra.
+// French: code chiffres-sons (grand système). Spelling does not tell the
+// pronunciation: dictionary words use the code of their real sounds (Lexique);
+// the rules below are for all the others.
+// Choices: nasal vowels do not count (bon = 9), GN is 2, English NG is 27 and the
+// sound of Y and ILL (fille) is a semivowel, so it has no digit.
 window.CONVERTI_LANG = (() => {
   const isStart = (before) => before === "";
   const ends = (pattern) => (before) => pattern.test(before);
 
-  // Parole in -er/-ers in cui la R si sente (hiver, univers), oltre a quelle di una sillaba.
+  // Words in -er/-ers where the R is heard (hiver, univers), besides one-syllable ones.
   const SOUNDED_ER = /(^([cfmv]|am|t|cut|bunk|post|las|mast|rol|chart)|hiv|canc|enf|div|univ|env|trav|adv|perv|conv|inv|sup|lead|least|gangst|hamst|sweat|pok|broth|thrill|blaz|comput|boost|deal|surf|rock|corn|cuill|aft|teenag|manag|volv|carpent|kaiz|poncif|junk|cook)e$/;
   const isSilentR = (before) => !SOUNDED_ER.test(before) && (/[aeiouyé].*?[^aeiouyé]+[iy]?e$/.test(before) || /[aeouyé][iuy]?e$/.test(before) || /^(pl|pr|cr|tr|n|sc|l|br|gr|sk|str)(i|é)e$/.test(before));
 
   const RULES = [
-    // Combinazioni
+    // Combinations
     [/^(tch|tsch)/, "16"],
     [/^sch/, "6"],
     [/^ch(?=[rlnm])/, "7"],
@@ -32,17 +32,17 @@ window.CONVERTI_LANG = (() => {
     [/^ck/, "7"],
     [/^gu(?=[eiyé])/, "7"],
     [/^ge(?=[aou])/, "6"],
-    // ILL e IL finale: semivocale, tranne dopo certe lettere (ville, mille, tranquille)
+    // ILL and final IL: semivowel, except after certain letters (ville, mille, tranquille)
     [/^ill/, "5", isStart],
     [/^ill/, "5", ends(/(^|[^aeou])(^v|^m|bv|é?v|^m|^mi|tranqu|dist|instill|osc|^p|pup|^ach|^dis|capill|mon?t|^bac|^l|^g)$/)],
     [/^ill/, ""],
     [/^il(?=s?$)/, "", ends(/([ae]|[eo]u|œ|oe|ue)$/)],
     [/^l(?=s?$)/, "", ends(/^(outi|fusi|genti|persi|sourci|nombri|feni|cheni|sou|pou|cu)$/)],
-    // T davanti a I con suono S
+    // T before I with the sound S
     [/^t(?=i(ons?|on[nai].*|el.*|eux|euse.*|al.*|aux|aire.*|enc.*|um)$)/, "0", (before) => !/[sx]$/.test(before) && before !== ""],
     [/^t(?=ien(t|c|n))/, "0", ends(/(pa|quo|mar|egyp|égyp|tahi|véni|haï|ini)$/)],
     [/^t(?=ies?$)/, "0", ends(/(cra|dipl?oma|iner|aristocra|péripé|minu|calvi|fac[eé])$/)],
-    // Nasali: davanti a consonante o a fine parola N e M non si sentono
+    // Nasals: before a consonant or at the end of a word N and M are silent
     [/^nn+/, "2"],
     [/^mm+/, "3"],
     [/^m(?=n)/, "", ends(/(auto|^da|conda)$/)],
@@ -52,7 +52,7 @@ window.CONVERTI_LANG = (() => {
     [/^ng(?=s?$)/, "27", ends(/i$/)],
     [/^ng(?=s?$)/, ""],
     [/^n(?=[^aeiouyéh]|$)/, "", ends(/[aeiouyé]$/)],
-    // Consonanti finali mute
+    // Silent final consonants
     [/^(ct|cts)$/, "", ends(/(asp|resp|susp|inst[i]n)e?$/)],
     [/^(ct)(?=s?$)/, "71"],
     [/^pt(?=s?$)/, "91", ends(/ce$/)],
@@ -75,7 +75,7 @@ window.CONVERTI_LANG = (() => {
     [/^x$/, "70", ends(/([^u]e|la|ly|ni|mi|thora|bo|pho|fi|cli)$/)],
     [/^[tdsx]+$/, ""],
     [/^[td](?=s?$)/, ""],
-    // Consonanti semplici
+    // Single consonants
     [/^x(?=i[eè]?m|ante|ell)/, "0", ends(/^(deu|si|di|soi|soixantedi|bru)$/)],
     [/^x/, "70"],
     [/^c(?=[eiyé])/, "0"],
@@ -134,7 +134,7 @@ window.CONVERTI_LANG = (() => {
     }
 
     const found = best(0, 0);
-    // Grafie rare: mostriamo la parola intera con il suo codice.
+    // Rare spellings: show the whole word with its code.
     if (!found) return [{ text: word, digits: code }];
     const segments = [];
     for (let item = found.segments; item; item = item.next) segments.push({ text: item.text, digits: item.digits });
@@ -186,7 +186,7 @@ window.CONVERTI_LANG = (() => {
     "95": "ballon", "96": "bouche", "97": "bague", "98": "pavé", "99": "poupée"
   };
 
-  // Per ogni cifra, un appiglio per ricordarla e parole che contengono solo quel suono.
+  // For each digit, a hint to remember it and words with only that sound.
   const LESSON = {
     "1": { hint: "Le T a une seule jambe.", words: ["thé", "dé", "toit"] },
     "2": { hint: "Le N a deux jambes.", words: ["nid", "nez", "année"] },

@@ -1,4 +1,4 @@
-// LAB: convertitore, tabella personale 00–99 e frasi salvate.
+// LAB: converter, personal 00–99 table and saved phrases.
 const LAB_MAX_DIGITS = 100;
 const LAB_IDEAS = 5;
 const LAB_WORDS_PER_PAGE = 40;
@@ -22,7 +22,7 @@ function showLabTab(tab) {
   if (tab === "saved") renderSaved();
 }
 
-/* ---------- Tabella personale ---------- */
+/* ---------- Personal table ---------- */
 
 function getPegs() {
   return { ...LANG.pegs, ...readStorage("pegs", {}) };
@@ -106,7 +106,7 @@ function practicePegs() {
   startGame(shuffle(items).map((digits) => ({ digits, text: digits })));
 }
 
-/* ---------- Frasi salvate ---------- */
+/* ---------- Saved phrases ---------- */
 
 function savePhrase(number, words) {
   const saved = readStorage("saved", []);
@@ -153,7 +153,7 @@ function renderSaved() {
   }));
 }
 
-/* ---------- Convertitore ---------- */
+/* ---------- Converter ---------- */
 
 function createPhraseRow(number, words) {
   const row = createElement("li", "phrase");
@@ -346,7 +346,7 @@ function runLabConversion() {
     container.replaceChildren(createElement("p", "lab-empty", T.labEmpty));
     return;
   }
-  // Date, telefoni e importi: spazi e punteggiatura tra le cifre non contano.
+  // Dates, phone numbers and amounts: spaces and punctuation between digits do not count.
   if (/^[\d\s.,:;/()+'-]+$/.test(text) && /\d/.test(text)) {
     const number = text.replace(/\D/g, "");
     if (number.length > LAB_MAX_DIGITS) {

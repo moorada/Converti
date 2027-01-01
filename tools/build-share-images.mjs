@@ -1,5 +1,5 @@
-// Crea images/share-<lingua>.png (1200x630), mostrate quando si condivide un link.
-// Uso: node tools/build-share-images.mjs   (usa Chrome; per un altro percorso: CHROME=/percorso)
+// Creates images/share-<language>.png (1200x630), shown when a link is shared.
+// Usage: node tools/build-share-images.mjs   (uses Chrome; for another path: CHROME=/path)
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";

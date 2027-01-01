@@ -1,4 +1,4 @@
-// Motore fonetico comune: ogni lingua (js/lang/*.js) fornisce le proprie regole.
+// Shared phonetic engine: each language (js/lang/*.js) supplies its own rules.
 
 /**
  * Split a word into [{ text, digits }]. Rules are tried in order at each position:

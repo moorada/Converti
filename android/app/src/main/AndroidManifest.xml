@@ -5,7 +5,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="Converti"
         android:theme="@style/Launcher">
-        <!-- Collega l'app al sito: serve anche /.well-known/assetlinks.json sul sito. -->
+        <!-- Links the app to the site, which also needs /.well-known/assetlinks.json. -->
         <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
 
         <activity

@@ -1,4 +1,4 @@
-// Lezione iniziale: due cifre alla volta, poi qualche domanda a scelta.
+// Starter lesson: two digits at a time, then a few multiple-choice questions.
 const LESSON_STEPS = [["1", "2"], ["3", "4"], ["5", "6"], ["7", "8"], ["9", "0"]];
 
 const lesson = { step: 0, queue: [], total: 0 };
@@ -91,7 +91,7 @@ function showLessonQuestion() {
 function answerLesson(choice, choices, feedback) {
   const question = lesson.queue.shift();
   const isRight = choice === question.digits;
-  // Chi sbaglia ritrova la stessa parola alla fine del passo.
+  // A missed word comes back at the end of the step.
   if (!isRight) lesson.queue.push({ ...question, choices: shuffle(question.choices) });
   choices.querySelectorAll("button").forEach((button) => {
     button.disabled = true;

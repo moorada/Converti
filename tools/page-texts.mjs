@@ -1,11 +1,11 @@
-// Testi delle pagine. I testi mostrati durante il gioco sono in js/lang/*.js.
+// Page texts. The texts shown during the game are in js/lang/*.js.
 export const SITE = "https://converti.alongale.com/";
 
 export const texts = {
   it: {
     folder: "", locale: "it_IT", languageName: "Italiano",
     files: { home: "index.html", guide: "allenamento-conversione-fonetica.html", examples: "sistema-maggiore-esempi.html", privacy: "privacy.html" },
-    // Pagina con gli esempi svolti: per ora solo in italiano.
+    // Page with worked examples: Italian only for now.
     examplesPage: {
       link: "Esempi svolti: date, PIN e numeri lunghi",
       title: "Come memorizzare numeri, date e PIN: esempi svolti",
@@ -43,7 +43,7 @@ export const texts = {
         ["Come si trattano le lettere doppie?", "Contano come un suono solo. In «fibbia» le due B valgono un solo 9, quindi fibbia = 89. «Tetto» è 11: la T iniziale vale 1 e la doppia TT finale vale un altro 1, non due."],
         ["Il sistema maggiore funziona anche per numeri molto lunghi?", "Sì. Si divide il numero in blocchi da due o tre cifre, si trova una parola per ogni blocco e si legano le parole in una storia o le si colloca lungo un percorso familiare."],
       ],
-      // Parole usate nella pagina: il generatore controlla che valgano davvero queste cifre.
+      // Words used in the page: the generator checks that they really give these digits.
       check: { toro: "14", pane: "92", toga: "17", fibbia: "89", sale: "05", moto: "31", rete: "41", lupo: "59", ragno: "42", cena: "62", cane: "72", figlio: "85", scena: "02", tetto: "11" }
     },
     title: "Converti: gioco di conversione fonetica per ricordare i numeri",

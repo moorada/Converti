@@ -1,9 +1,9 @@
-// App installabile: uso offline, pulsante "Installa" e adattamenti per l'app Android.
+// Installable app: offline use, "Install" button and adjustments for the Android app.
 (function () {
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   let installPrompt = null;
 
-  // L'app del Play Store apre il sito con questo indirizzo: lo ricordiamo finché resta aperta.
+  // The Play Store app opens the site with this address: remember it while the app stays open.
   function isAndroidApp() {
     try {
       const isFromApp = document.referrer.startsWith("android-app://com.alongale.converti")

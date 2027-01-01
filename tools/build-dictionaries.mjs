@@ -1,6 +1,6 @@
-// Ricrea i dizionari JSON { "codice": "parola|parola|..." } (dalla più comune) a partire da elenchi di parole.
-// Uso: node tools/build-dictionaries.mjs <it|en|es|fr> <parole-grande.txt> <parole-comuni.txt> [codici.json]
-// codici.json (inglese e francese) contiene { parola: codice } ricavato dalla pronuncia.
+// Rebuilds the JSON dictionaries { "code": "word|word|..." } (most common first) from word lists.
+// Usage: node tools/build-dictionaries.mjs <it|en|es|fr> <all-words.txt> <common-words.txt> [codes.json]
+// codes.json (English and French) holds { word: code } taken from the pronunciation.
 import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
@@ -20,14 +20,14 @@ const read = (file) => fs.readFileSync(file, "utf8").split(/\s*\n\s*/).filter(Bo
 const required = [...Object.entries(lang.pegs), ...lang.extraWords];
 
 for (const [digits, word] of required) {
-  if (convert(word) !== digits) throw new Error(`Tabella: ${word} vale ${convert(word)}, non ${digits}`);
+  if (convert(word) !== digits) throw new Error(`Table: ${word} is ${convert(word)}, not ${digits}`);
 }
 
 const small = read(smallFile);
 const lists = { small, big: [...read(bigFile), ...small] };
 for (const [name, words] of Object.entries(lists)) {
   const dictionary = {};
-  // Le parole senza suoni ("ahi") stanno sotto "-": esistono, ma non valgono cifre.
+  // Words without sounds ("ahi") go under "-": they exist but have no digits.
   const add = (word) => (dictionary[convert(word) || "-"] ??= new Set()).add(word);
   words.forEach(add);
   required.forEach(([, word]) => add(word));
@@ -35,5 +35,5 @@ for (const [name, words] of Object.entries(lists)) {
   const target = path.join(root, lang.dictionaryPath, `${name}Dictionary.json`);
   fs.writeFileSync(target, JSON.stringify(output));
   const pairs = Array.from({ length: 1000 }, (_, i) => String(i).padStart(3, "0")).filter((key) => output[key]).length;
-  console.log(language, name, new Set(words).size, "parole,", Object.keys(output).length, "codici,", pairs, "su 1000 a tre cifre,", (fs.statSync(target).size / 1e6).toFixed(1), "MB");
+  console.log(language, name, new Set(words).size, "words,", Object.keys(output).length, "codes,", pairs, "of 1000 three-digit ones,", (fs.statSync(target).size / 1e6).toFixed(1), "MB");
 }
